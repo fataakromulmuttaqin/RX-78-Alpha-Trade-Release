@@ -1,5 +1,20 @@
 # Changelog — RX-78 Alpha Trade
 
+## Changelog V2.1.0 (RX-78 Alpha Trade)
+
+- **Kuota entry baru (total 15)**: `max_total_entries=15`, TREND 7, ICT 5, ORB 3 — masing-masing hard cap (`MAX TREND` / `MAX ICT` / `MAX ORB`) + reserved ICT; antrean tetap ICT > TREND > ORB.
+- **ORB ON default hanya LONDON + NEWYORK** (ASIA OFF), `min_volume_x=1.5`, kuota aktif 3, dan batas harian baru `orb.max_entries_per_day=4` (`MAX ORB DAY`).
+- **TP Dinamis & SL+ (Momentum Exit)** aktif default untuk TREND/ICT/ORB: syarat profit ≥1R & skor momentum ≥2; TP digeser mendekati harga (buffer 2 pip atau mode `atr` × 0.5), SL+ mengunci 50% profit floating; rasio & ambang bisa diatur dari UI.
+- **Buffer ATR opsional** (`momentum_exit.buffer_mode="atr"`, `buffer_atr_mult`) + clamp minimal 1 pip / spread×1.5 / min stop-freeze broker.
+- **Laporan momentum melemah**: Log aktivitas + Telegram `MOMENTUM MELEMAH` (skor & alasan, profit R, perubahan TP/SL+, throttle 3 menit per ticket).
+- **Jurnal & statistik momentum exit**: `data/momentum_exit_journal.json` — trade kena exit, total penyesuaian, avg trigger R, avg exit R, winrate closed, TP hit; tampil di kartu Dashboard, skor momentum per posisi, dan command Telegram baru **`/momentum`**.
+- **Trailing SL anti-spam**: `trend.trail_min_step_pips=1.0` dan `trend.trail_cooldown_sec=20` mencegah modify SL tiap detak harga.
+- **Risiko awal dicatat saat entry** ke `data/pos_risk_state.json` (termasuk split leg) + prune otomatis ticket closed; posisi lama tetap ikut aturan momentum exit.
+- **Peringatan konfigurasi di UI**: partial TP dengan lot 0.01 (single leg), kuota modul > total, rentang `sl_lock_fraction`, buffer ATR/pips, filter ORB longgar, dll.
+- **Telegram poller** mengabaikan timeout jaringan transient (tanpa WARN) + menu command `/momentum`.
+- **Auto-update EXE diaktifkan**: Cek update / Update sekarang di Pengaturan + cek otomatis saat start; baca `version.json` repo publik, unduh EXE, verifikasi SHA-256, restart via helper `.bat` (mode source tidak ditimpa).
+- Schema UI menjadi **208 field / 13 grup** (grup baru TP Dinamis & SL+ Momentum). Versi **2.1.0**.
+
 ## Changelog V2.0.0 (RX-78 Alpha Trade)
 
 - **Rename & engine baru**: HFT/Alpha Trade lama diganti penuh dengan **RX-78 AlphaTrend ICT** di aplikasi desktop **Dashboard RX-78** (pywebview + WebView2, tanpa port HTTP); UI neumorphism dark/light dipertahankan.

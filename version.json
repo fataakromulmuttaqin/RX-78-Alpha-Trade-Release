@@ -1,17 +1,18 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "released": "2026-12-17",
-  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.0.0/DashboardRX78.exe",
-  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.0.0",
-  "sha256": "F3A71EACE60528B35DC37722AEF682F30CED23C09560B3CC4284FA6C498C4DC8",
-  "size": 37466667,
+  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.1.0/DashboardRX78.exe",
+  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.1.0",
+  "sha256": "96355611AAA7949791DED80056B1BE574541AFD586980134ADE0CFF28C9BD76A",
+  "size": 37504091,
   "notes": [
-    "Rilis RX-78 Alpha Trade V2.0.0 (Dashboard RX-78).",
-    "Engine RX-78 AlphaTrend ICT: TREND multi-TF D1–M5, ICT Breaker multi-TF, ORB sesi (default OFF), NexFund + NexFund 428.",
-    "Entry mode ICT default 'both': pattern_confirm dan limit pending berjalan bersamaan.",
-    "Fixed lot 0.01, kuota entry total 10 (TREND 7 + ICT dasar 3, prioritas ICT), multi-posisi lintas pair.",
-    "Scanning 24 jam all-session (24H ALL SESSION) dan transport MT5 Python native saja.",
-    "Dashboard desktop neumorphism dark/light dengan 191 setting / 12 grup editable + Advanced JSON, live apply tanpa restart.",
-    "Lisensi Ed25519 kompatibel key lama, Demo Only default ON, engine mulai STANDBY."
+    "Rilis RX-78 Alpha Trade V2.1.0 (Dashboard RX-78).",
+    "Kuota entry total 15: TREND 7, ICT 5, ORB 3 (hard cap per modul, prioritas ICT > TREND > ORB).",
+    "ORB default ON hanya sesi LONDON + NEWYORK, filter volume 1.5x, batas harian orb.max_entries_per_day=4.",
+    "TP Dinamis & SL+ (Momentum Exit): syarat profit >=1R & skor momentum >=2, buffer TP pips 2 atau ATR x0.5, SL+ kunci 50% profit.",
+    "Laporan momentum melemah di Log aktivitas + Telegram (MOMENTUM MELEMAH) dan command baru /momentum + statistik di Dashboard.",
+    "Trailing SL TREND anti-spam: langkah minimum 1 pip + jeda 20 detik.",
+    "Peringatan konfigurasi otomatis di Pengaturan RX-78 (partial TP lot 0.01, kuota, buffer momentum, ORB).",
+    "Auto-update EXE diaktifkan (cek update + verifikasi SHA-256 + restart otomatis); schema 208 field / 13 grup."
   ]
 }

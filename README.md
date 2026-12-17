@@ -1,10 +1,10 @@
 # RX-78 Alpha Trade
 
-**Aplikasi desktop Windows untuk MetaTrader 5 — engine RX-78 AlphaTrend ICT di dalam Dashboard RX-78 (neumorphism dark/light) dengan kontrol penuh atas 191 setting, guardrails berlapis, dan notifikasi Telegram.**
+**Aplikasi desktop Windows untuk MetaTrader 5 — engine RX-78 AlphaTrend ICT di dalam Dashboard RX-78 (neumorphism dark/light) dengan 208 setting / 13 grup, TP dinamis & SL+ berbasis momentum, guardrails berlapis, notifikasi Telegram, dan auto-update.**
 
 [![Download](https://img.shields.io/badge/Download-DashboardRX78.exe-2ea44f?logo=github)](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)
 
-**Versi 2.0.0** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
+**Versi 2.1.0** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
 
 > Distribusi dalam bentuk **executable Windows**. Source code tidak disertakan.
 > Screenshot di bawah memakai **akun demo** dan data contoh, bukan akun pengguna.
@@ -22,7 +22,7 @@
 
 **Tidak perlu Python, pip, atau installer.** Cukup Windows 10/11 64-bit + MT5 + WebView2 (sudah bawaan Windows 10/11).
 
-**File:** `DashboardRX78.exe` · **37,466,667 bytes** · **SHA-256** `F3A71EACE60528B35DC37722AEF682F30CED23C09560B3CC4284FA6C498C4DC8`
+**File:** `DashboardRX78.exe` · **37,504,091 bytes** · **SHA-256** `96355611AAA7949791DED80056B1BE574541AFD586980134ADE0CFF28C9BD76A`
 
 ## Tampilan
 
@@ -30,7 +30,7 @@
 
 ![Dashboard RX-78 — light](docs/screens/dashboard_rx78_light.png)
 
-![Pengaturan RX-78 — 191 field / 12 grup + Advanced JSON](docs/screens/settings_rx78.png)
+![Pengaturan RX-78 — 208 field / 13 grup + Advanced JSON](docs/screens/settings_rx78.png)
 
 ![Scanner & Sinyal — status TREND, ICT, ORB, kuota entry per pair](docs/screens/scanner_rx78.png)
 
@@ -47,44 +47,57 @@ RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan e
 - Pasangan HTF → entry: `D1→H4`, `H4→H1`, `H1→M15`, `M30→M15`, `M15→M5`, `M5→M5`.
 - HTF: MA5/MA20, slope MA20, ADX/DI; LTF: MA, Bollinger Band, RSI 14, StochRSI.
 - Filter anti-telat (band + pullback MA20), confidence ≥ 4/5, NexFund + NexFund 428 per TF terpilih.
-- Manajemen mengikuti TF posisi: exit trend loss, exit momentum, trailing ATR, break-even struktural, partial TP (lot 0.01 otomatis single leg), pyramiding.
+- Manajemen mengikuti TF posisi: exit trend loss, exit momentum, trailing ATR dengan langkah minimum **1 pip** dan jeda **20 detik** (mencegah spam modify SL), break-even struktural, partial TP (lot 0.01 otomatis single leg; butuh lot ≥0.02 agar TP1 + runner terpecah), pyramiding.
 
 ### ICT Breaker multi-TF
-- Timeframe `M5..D1`, prioritas **D1 > H4 > H1 > M30 > M15 > M5**; posisi antar-TF pada pair yang sama diizinkan (kunci hanya TF yang sama).
+- Timeframe `M5..D1`, prioritas **D1 > H4 > H1 > M30 > M15 > M5**; posisi antar-TF pada pair sama diizinkan (kunci hanya TF yang sama).
 - Sweep HOD/LOD / candle sebelumnya, BOS x2 + filter volume BOS lambat, CISD, breaker/FVG, OTE, confluence.
 - **Entry mode default `both`**: `pattern_confirm` dan `limit` berjalan **bersamaan**.
-  - `pattern_confirm` menunggu pola candle + follow-through lalu entry market. Bila ada pending limit di pair + TF yang sama, pending tersebut dibatalkan lebih dulu agar tidak dobel posisi.
-  - `limit` memasang pending order di level FVG/breaker (`TRADE_ACTION_PENDING`), lengkap dengan expiry, daftar pending, cancel, dan fill detection.
+  - `pattern_confirm` menunggu pola candle + follow-through lalu entry market; pending limit di pair + TF sama dibatalkan lebih dulu agar tidak dobel posisi.
+  - `limit` memasang pending order di level FVG/breaker (`TRADE_ACTION_PENDING`), lengkap expiry, daftar pending, cancel, dan fill detection.
   - Mode tunggal `pattern_confirm` atau `limit` tetap bisa dipilih di **Pengaturan RX-78**.
 
-### ORB sesi (default OFF)
-- Range awal sesi di M5, breakout close, filter volume, SL mid/opposite, TP `target_r`, flat akhir sesi.
+### ORB sesi (default ON — hanya LONDON & NEWYORK)
+- Range awal sesi 30 menit di M5, breakout close, filter volume **`min_volume_x=1.5`**, SL mid-range, TP `target_r=2.0`, partial TP `orb_near_r=1.0`, flat otomatis di akhir sesi.
+- Aktif hanya sesi **LONDON (08–16 UTC)** dan **NEWYORK (13–21 UTC)**; sesi ASIA OFF.
+- **Kuota ORB 3 entry aktif** + batas **`orb.max_entries_per_day=4`** (UTC; 0 = OFF) → sinyal diblok `MAX ORB DAY` saat batas harian tercapai.
+
+### TP Dinamis & SL+ (Momentum Exit)
+- Aktif default untuk **TREND, ICT, dan ORB**.
+- Setelah posisi profit minimal **1R** dan skor momentum melemah ≥ **2** (StochRSI cross berlawanan +2/+1 ekstrem, DI flip +2, ADX menurun/RSI balik arah/harga lawan MA20/rejection Bollinger +1):
+  - **TP dinamis** digeser mendekati harga saat ini, hanya satu arah (tidak pernah dijauhkan), buffer **2 pip** atau mode **ATR × 0.5** (`buffer_mode="pips"|"atr"`), tetap menghormati spread×1.5 & min stop/freeze broker.
+  - **SL+** memindahkan SL ke area profit untuk mengunci **50% profit floating** (mis. profit 1.2R → SL+ di +0.6R), hanya bergerak ke arah profit.
+- Minimal pergeseran `min_move_pips=1.0` mencegah modify berulang.
+- Setiap aksi dilaporkan di **Log aktivitas** dan **Telegram** dengan keterangan **“MOMENTUM MELEMAH (skor X: alasan...)”** (maks. 1 laporan Telegram / 3 menit / ticket).
+- **Jurnal & statistik** (`data/momentum_exit_journal.json`): jumlah trade kena exit, total penyesuaian, avg profit R saat trigger, avg exit R, winrate closed, TP hit / SL+ hit — tampil di **kartu Dashboard TP Dinamis & SL+ (Momentum)**, chip status header, skor momentum per posisi, dan command Telegram **`/momentum`**.
+- Posisi lama yang dibuka sebelum fitur ini tetap ikut; risiko awal disimpan saat entry (`data/pos_risk_state.json`) atau fallback ATR, ticket closed di-prune otomatis.
 
 ### Lot, kuota entry & prioritas ICT
 - **Fixed lot 0.01**: default `risk.mode="fixed"`, `risk.fixed_lot=0.01`; bila broker tidak mendukung 0.01 entry ditolak `MIN LOT`.
 - **Multi-posisi lintas pair**: posisi + pending dihitung global.
-- **Kuota entry**:
-  - Total entry aktif **10** (TREND + ICT + ORB).
-  - **TREND maksimal 7**, menyisakan slot ICT.
-  - **ICT dasar 3**; bila sinyal ICT lebih banyak, ICT diprioritaskan dan mengisi sisa kapasitas total sampai 10.
+- **Kuota entry (total 15 slot)**:
+  - `risk.max_total_entries=15` — total posisi + pending TREND + ICT + ORB.
+  - `risk.trend_entry_quota=7` — TREND maksimal 7 entry aktif.
+  - `risk.ict_entry_quota=5` — ICT maksimal 5 entry aktif; slot ICT disisihkan dari kuota TREND (`RESERVED ICT`).
+  - `risk.orb_entry_quota=3` — ORB maksimal 3 entry aktif (`MAX ORB`).
   - Antrean global **ICT > TREND > ORB**, lalu prioritas TF besar dan skor/confidence.
-- Guard harian/mingguan, berita, sesi/rollover, spread, korelasi silang, data bridge, makro/COT/sentimen tetap tersedia dan bisa diubah.
-- **Scanning 24 jam all-session** (`ict.session_mode=all`, `filters.session_filter=false`, `filters.avoid_rollover=false`) — label sesi **24H ALL SESSION**.
-- **Transport MT5 Python native saja**: pending order, cancel, expiry, dan fill detection berjalan lewat paket `MetaTrader5`; MCP dinonaktifkan.
+- **Guard 24 jam all-session** (`ict.session_mode=all`, `filters.session_filter=false`, `filters.avoid_rollover=false`) — label **24H ALL SESSION**.
+- **Transport MT5 Python native saja**: pending order, cancel, expiry, dan fill detection lewat paket `MetaTrader5`; MCP dinonaktifkan.
 
 ## Fitur Dashboard RX-78
 
 - **UI desktop native** (pywebview + WebView2, tanpa port HTTP) dengan **neumorphism dark & light**, responsif (minimum 760×520).
-- **Dashboard**: status strip, 6 KPI (Net P&L 30 hari, winrate, profit factor, max drawdown, total trade, P&L hari ini), kurva ekuitas (export PNG), kalender P&L, posisi terbuka + pending, riwayat trade, scanner RX-78, margin & exposure, log aktivitas.
-- **Halaman lengkap**: Dashboard, Riwayat trade (filter periode/pair + CSV), Kalender P&L, Log aktivitas (filter/cari/auto-scroll), Scanner & Sinyal, **Pengaturan RX-78**, Pengaturan, Kalkulator.
-- **Semua setting dari UI**: **191 field / 12 grup** dibuat dinamis dari schema — Umum/Watchlist, History, Risk, Filters, TREND, ORB, ICT, NexFund, NexFund428, Partial TP, Pyramiding, Telegram.
-  - Kontrol otomatis: switch ON/OFF, angka int/float, select enum, teks/daftar, textarea JSON untuk map, password untuk token Telegram.
-  - Pencarian setting, **Simpan & Terapkan Semua** (live apply ke engine tanpa restart, tulis atomik `config.json`), **Muat ulang**, **Reset default** (pair, path MT5, kredensial Telegram dipertahankan).
+- **Dashboard**: status strip (termasuk chip **TP/SL+** & **ORB/hari**), 6 KPI, kurva ekuitas (export PNG), kalender P&L, posisi terbuka + pending (menampilkan **skor momentum & profit R** per posisi), riwayat trade, kartu **TP Dinamis & SL+ (Momentum)** + statistik, scanner RX-78, margin & exposure, log aktivitas.
+- **Halaman lengkap**: Dashboard, Riwayat trade (filter periode/pair + CSV), Kalender P&L, Log aktivitas, Scanner & Sinyal, **Pengaturan RX-78**, Pengaturan, Kalkulator.
+- **Semua setting dari UI**: **208 field / 13 grup** dibuat dinamis dari schema — Umum/Watchlist, History, Risk, Filters, TREND, ORB, ICT, NexFund, NexFund428, Partial TP, Pyramiding, **TP Dinamis & SL+ (Momentum)**, Telegram.
+  - **Peringatan konfigurasi otomatis** di Pengaturan RX-78 (partial TP dengan lot 0.01, kuota modul melebihi total, rentang `sl_lock_fraction`, buffer ATR/pips, filter ORB longgar, dll).
+  - **Simpan & Terapkan Semua** (live apply tanpa restart, tulis atomik `config.json`), **Muat ulang**, **Reset default** (pair, path MT5, kredensial Telegram dipertahankan).
   - **Advanced JSON** untuk edit seluruh `config.json`; token Telegram disensor saat tampil dan tidak menimpa token lama bila dikosongkan.
   - Kartu modul TREND/ICT/ORB dengan status + toggle ON/OFF cepat.
-- **Pengaturan teknis**: Telegram (token/chat/enabled/test kirim), watchlist pair dari broker, MT5 Python reconnect, Demo Only, lisensi, tema dark/light, USD/IDR, tutup semua posisi.
+- **Pengaturan teknis**: Telegram (token/chat/enabled/test kirim), watchlist pair broker, MT5 Python reconnect, Demo Only, lisensi, tema dark/light, USD/IDR, tutup semua posisi.
 - **Kalkulator**: estimasi risiko posisi fixed lot 0.01.
-- **Telegram RX-78**: notifikasi HTML + snapshot PNG, command bot `/status`, `/analisa`, `/filters`, `/posisi`, `/sinyal`, `/ping`, `/help`.
+- **Telegram RX-78**: notifikasi HTML + snapshot PNG, command bot `/status`, `/analisa`, `/filters`, `/posisi`, `/momentum`, `/sinyal`, `/ping`, `/help`; poller mengabaikan timeout jaringan transient tanpa WARN.
+- **Auto-update EXE**: tombol **Cek update / Update sekarang** di Pengaturan + cek otomatis saat start; membaca `version.json` repo publik, unduh `DashboardRX78.exe`, verifikasi **SHA-256**, lalu restart otomatis via helper `.bat`.
 - **Lisensi offline Ed25519**: terikat akun MT5, clock anti-cheat lokal, mendukung lisensi Alpha Trade lama.
 
 ## Telegram
@@ -92,7 +105,7 @@ RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan e
 Setup di **Pengaturan → Telegram RX-78**: isi bot token dan chat ID, aktifkan, lalu **Tes kirim** dan **Simpan Telegram**.
 
 ```text
-/status  /analisa  /filters  /posisi  /sinyal  /ping  /help
+/status  /analisa  /filters  /posisi  /momentum  /sinyal  /ping  /help
 ```
 
 ## Lisensi & Harga
@@ -113,12 +126,20 @@ Setup di **Pengaturan → Telegram RX-78**: isi bot token dan chat ID, aktifkan,
 - UI menampilkan key tersensor + sisa masa aktif.
 - Lisensi expired / akun MT5 tidak cocok / jam PC dimundurkan → aplikasi terkunci.
 
+## Update
+
+Di **Pengaturan → Lisensi & aplikasi → Update aplikasi**:
+
+- Klik **Cek update** (juga dicek otomatis saat start). Jika versi rilis publik lebih baru, catatan rilis ditampilkan dan tombol **Update sekarang** muncul (hanya pada build EXE).
+- Aplikasi mengunduh `DashboardRX78.exe` baru, memverifikasi **SHA-256**, lalu helper `.bat` mengganti EXE dan restart otomatis. Posisi terbuka tetap dikelola broker.
+- Mode source (menjalankan `rx78_app.py`) tidak menimpa dirinya sendiri.
+
 ## Catatan Penting
 
 - **Engine selalu mulai STANDBY** — ARM hanya setelah Anda yakin dengan pengaturan dan pair.
 - **Demo Only default ON** — cocok untuk eksperimen dan validasi statistik.
 - **Fixed lot 0.01** — entry ditolak bila broker tidak mendukung lot minimum 0.01.
-- Faktor konfluensi adalah **bobot skor, bukan probabilitas**. NexFund/NexFund 428 belum walk-forward tervalidasi.
+- Faktor konfluensi adalah **bobot skor, bukan probabilitas**. NexFund/NexFund 428 dan momentum exit belum walk-forward tervalidasi; uji di akun demo.
 - `tick_volume` MT5 adalah proxy jumlah tick, bukan volume interbank.
 - Hasil historis bukan jaminan kinerja masa depan. Uji di akun demo dan pahami risiko sebelum akun real.
 - Jangan tutup aplikasi saat posisi terbuka tanpa memastikan SL/TP broker sudah aktif.
@@ -126,10 +147,10 @@ Setup di **Pengaturan → Telegram RX-78**: isi bot token dan chat ID, aktifkan,
 
 ## Release & Changelog
 
-- Versi terbaru: **2.0.0**
+- Versi terbaru: **2.1.0**
 - Download EXE: **[GitHub Releases](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)**
 - Changelog lengkap: **[CHANGELOG.md](CHANGELOG.md)** atau halaman **Releases**.
-- Setiap rilis menyertakan `DashboardRX78.exe` sebagai asset yang bisa langsung diunduh.
+- Setiap rilis menyertakan `DashboardRX78.exe` dan `version.json` sebagai asset release.
 
 ## Troubleshooting
 
@@ -140,8 +161,9 @@ Setup di **Pengaturan → Telegram RX-78**: isi bot token dan chat ID, aktifkan,
 | Lisensi ditolak | Pastikan key benar, akun MT5 sesuai, dan jam PC tidak dimundurkan. |
 | Telegram tidak mengirim | Jalankan `/start` ke bot, cek Chat ID di Pengaturan, lalu **Tes kirim**. |
 | Pair tidak muncul | Klik **Pilih pair** di Pengaturan; pastikan pair tradable di Market Watch. |
+| Update gagal | Pastikan internet tersedia dan folder aplikasi bisa ditulis (bukan `Program Files`). |
 | Ingin lihat log | **Log aktivitas** di sidebar, atau buka folder `data/logs`. |
 
 ---
 
-**RX-78 Alpha Trade V2.0.0** · Free update · WhatsApp **+62 856-2712-193**
+**RX-78 Alpha Trade V2.1.0** · Free update · WhatsApp **+62 856-2712-193**
