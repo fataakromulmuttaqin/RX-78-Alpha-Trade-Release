@@ -1,16 +1,11 @@
 # Changelog — RX-78 Alpha Trade
 
-## Changelog V2.3.0 (RX-78 Alpha Trade)
+## Changelog V2.3.1 (RX-78 Alpha Trade)
 
-- **Filter anti-whipsaw untuk `NF opp disp`** (`nexfund.manage_opposite_displacement_exit` tetap ON):
-  - `nexfund.opp_disp_atr_mult=1.2` — body displacement lawan minimal 1.2× ATR(14) M5.
-  - `nexfund.opp_disp_require_structure=true` — close displacement lawan wajib menembus low (BUY) / high (SELL) struktur `opp_disp_window_bars` bar sebelumnya.
-  - `nexfund.opp_disp_confirm_bars=1` — butuh 1 bar M5 follow-through searah reversal sebelum exit dieksekusi.
-  - `nexfund.opp_disp_window_bars=10` — rentang bar displacement.
-  - Semua filter bisa diubah atau di-OFF-kan (nilai 0/false). Log exit menyertakan detail alasan filter yang lolos.
-- Kasus USDCADm 17 Des 08:15 UTC (exit −0,27R lalu harga rebound) tidak lagi terpicu oleh rule baru (terverifikasi pada data M5 historis: rule lama men-trigger, kombinasi filter baru `None`).
-- UI Pengaturan RX-78 menjadi **213 field / 13 grup**.
-- Versi **2.3.0**.
+- **Filter anti-whipsaw `NF opp disp` dihapus** — v2.3.1 mengembalikan **`NF opp disp` ke aturan default** (`nexfund.py`: displacement lawan dengan body ≥ body displacement sebelumnya, `mult=1.5`, `window=10` bar), karena aturan default dinilai lebih aman.
+- Field `nexfund.opp_disp_atr_mult`, `opp_disp_require_structure`, `opp_disp_confirm_bars`, `opp_disp_window_bars` dihapus dari schema/config; UI Pengaturan kembali **209 field / 13 grup**.
+- `nexfund.manage_opposite_displacement_exit=true` (default ON) dan manajemen BE-NF/TREND/ICT/ORB lainnya tidak berubah. Rilis v2.3.0 (dengan filter) ditarik.
+- Versi **2.3.1**.
 
 ## Changelog V2.2.0 (RX-78 Alpha Trade)
 
