@@ -1,16 +1,15 @@
 {
-  "version": "2.2.0",
+  "version": "2.3.0",
   "released": "2026-12-17",
-  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.2.0/DashboardRX78.exe",
-  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.2.0",
-  "sha256": "F58947664E4083E2B406E74F77C805C63142942A394D8E57B79735275FD1BD8C",
-  "size": 37515618,
+  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.3.0/DashboardRX78.exe",
+  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.3.0",
+  "sha256": "8303F729C705462D2FB46F194A81189EEF5228865B3EC4B156D30230F2D549C7",
+  "size": 37517525,
   "notes": [
-    "Rilis RX-78 Alpha Trade V2.2.0 (Dashboard RX-78).",
-    "Batas ICT per pair per TF dinaikkan dari 1 menjadi 2 (field baru ict.max_per_pair_tf=2; posisi + pending lintas arah; 0=OFF).",
-    "Entry ke-2 di pair+TF sama sekarang diizinkan selama kuota/guard lolos; entry ke-3 limit diblokir POS/PEND.",
-    "pattern_confirm menggantikan pending limit di TF sama seperlunya (slot posisi + 1 <= limit); kuota dikoreksi sesuai pending yang dibatalkan.",
-    "UI 209 field / 13 grup; /risk & /settings menampilkan maks 2/pair-TF; snapshot ict_max_per_pair_tf.",
-    "Termasuk V2.1.2 label HTF→Entry TF (TREND H4→H1), V2.1.1 menu bot 11 command, dan V2.1.0 kuota 15/ORB cap 4/momentum exit/auto-update."
+    "Rilis RX-78 Alpha Trade V2.3.0 (Dashboard RX-78).",
+    "NF opp disp tetap ON dengan filter anti-whipsaw: body lawan >=1.2x ATR M5, wajib break struktur low/high, dan 1 bar M5 follow-through sebelum exit.",
+    "Field baru: nexfund.opp_disp_atr_mult=1.2, opp_disp_require_structure=true, opp_disp_confirm_bars=1, opp_disp_window_bars=10 (bisa diubah/OFF).",
+    "Study kasus USDCADm 17 Des 08:15 UTC: rule lama trigger, kombinasi filter baru tidak trigger (whipsaw terhindar).",
+    "UI 213 field / 13 grup. Termasuk V2.2.0 batas ICT 2/pair-TF, V2.1.2 label HTF→Entry TF, V2.1.1 menu bot 11 command, dan V2.1.0 kuota 15/ORB cap 4/momentum exit/auto-update."
   ]
 }

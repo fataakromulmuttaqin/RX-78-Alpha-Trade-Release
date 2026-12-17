@@ -1,5 +1,17 @@
 # Changelog — RX-78 Alpha Trade
 
+## Changelog V2.3.0 (RX-78 Alpha Trade)
+
+- **Filter anti-whipsaw untuk `NF opp disp`** (`nexfund.manage_opposite_displacement_exit` tetap ON):
+  - `nexfund.opp_disp_atr_mult=1.2` — body displacement lawan minimal 1.2× ATR(14) M5.
+  - `nexfund.opp_disp_require_structure=true` — close displacement lawan wajib menembus low (BUY) / high (SELL) struktur `opp_disp_window_bars` bar sebelumnya.
+  - `nexfund.opp_disp_confirm_bars=1` — butuh 1 bar M5 follow-through searah reversal sebelum exit dieksekusi.
+  - `nexfund.opp_disp_window_bars=10` — rentang bar displacement.
+  - Semua filter bisa diubah atau di-OFF-kan (nilai 0/false). Log exit menyertakan detail alasan filter yang lolos.
+- Kasus USDCADm 17 Des 08:15 UTC (exit −0,27R lalu harga rebound) tidak lagi terpicu oleh rule baru (terverifikasi pada data M5 historis: rule lama men-trigger, kombinasi filter baru `None`).
+- UI Pengaturan RX-78 menjadi **213 field / 13 grup**.
+- Versi **2.3.0**.
+
 ## Changelog V2.2.0 (RX-78 Alpha Trade)
 
 - **Batas ICT per pair per TF dinaikkan 1 → 2**: field baru `ict.max_per_pair_tf=2`; entry aktif = posisi + pending pada pair+TF sama, lintas arah (BUY/SELL dihitung sama). Sebelumnya 1 entry langsung memblokir `POS/PEND`; sekarang 2 entry masih boleh, entry ke-3 (mode limit) diblokir `POS/PEND`.
