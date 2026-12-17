@@ -1,5 +1,16 @@
 # Changelog — RX-78 Alpha Trade
 
+## Changelog V2.1.1 (RX-78 Alpha Trade)
+
+- **Menu command Telegram diperbaiki**: daftar command dipusatkan di `engine.TELEGRAM_COMMANDS` dan dipakai saat engine connect maupun rebuild Telegram — sebelumnya menu bot masih 7 command lama sehingga `/momentum` tidak muncul di menu meski handler-nya sudah ada.
+- **Command baru**:
+  - `/momentum` — TP dinamis & SL+, skor momentum tiap posisi + alasan, statistik trigger/exit R/winrate/TP-SL+ hit.
+  - `/risk` — kuota entry per modul, sizing fixed lot, guard risiko, margin/equity, pemakaian batas harian ORB.
+  - `/settings` — ringkasan pengaturan aktif (TREND, ICT, ORB, momentum exit, filter, Telegram).
+  - `/orb` — sesi ORB aktif, kuota, batas harian, aksi & alasan siklus terakhir.
+- Menu bot kini mendaftarkan **11 command**: `status, analisa, filters, posisi, momentum, risk, settings, orb, sinyal, ping, help`.
+- Versi **2.1.1**.
+
 ## Changelog V2.1.0 (RX-78 Alpha Trade)
 
 - **Kuota entry baru (total 15)**: `max_total_entries=15`, TREND 7, ICT 5, ORB 3 — masing-masing hard cap (`MAX TREND` / `MAX ICT` / `MAX ORB`) + reserved ICT; antrean tetap ICT > TREND > ORB.

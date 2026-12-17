@@ -1,18 +1,15 @@
 {
-  "version": "2.1.0",
+  "version": "2.1.1",
   "released": "2026-12-17",
-  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.1.0/DashboardRX78.exe",
-  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.1.0",
-  "sha256": "96355611AAA7949791DED80056B1BE574541AFD586980134ADE0CFF28C9BD76A",
-  "size": 37504091,
+  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.1.1/DashboardRX78.exe",
+  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.1.1",
+  "sha256": "F24671145587490D33C2CF34F1D4DD151A7CC3C96DF7740C0034A4B734B51174",
+  "size": 37513483,
   "notes": [
-    "Rilis RX-78 Alpha Trade V2.1.0 (Dashboard RX-78).",
-    "Kuota entry total 15: TREND 7, ICT 5, ORB 3 (hard cap per modul, prioritas ICT > TREND > ORB).",
-    "ORB default ON hanya sesi LONDON + NEWYORK, filter volume 1.5x, batas harian orb.max_entries_per_day=4.",
-    "TP Dinamis & SL+ (Momentum Exit): syarat profit >=1R & skor momentum >=2, buffer TP pips 2 atau ATR x0.5, SL+ kunci 50% profit.",
-    "Laporan momentum melemah di Log aktivitas + Telegram (MOMENTUM MELEMAH) dan command baru /momentum + statistik di Dashboard.",
-    "Trailing SL TREND anti-spam: langkah minimum 1 pip + jeda 20 detik.",
-    "Peringatan konfigurasi otomatis di Pengaturan RX-78 (partial TP lot 0.01, kuota, buffer momentum, ORB).",
-    "Auto-update EXE diaktifkan (cek update + verifikasi SHA-256 + restart otomatis); schema 208 field / 13 grup."
+    "Rilis RX-78 Alpha Trade V2.1.1 (Dashboard RX-78).",
+    "Fix menu command Telegram: daftar terpusat TELEGRAM_COMMANDS dipakai saat connect & rebuild; /momentum kini muncul di menu bot.",
+    "Command baru: /momentum (TP dinamis & SL+), /risk (kuota, sizing, guard, margin), /settings (ringkasan pengaturan aktif), /orb (sesi, kuota, batas harian ORB).",
+    "Menu bot: 11 command — status, analisa, filters, posisi, momentum, risk, settings, orb, sinyal, ping, help.",
+    "Termasuk seluruh fitur V2.1.0: kuota 15 (7/5/3), ORB ON London+NY cap 4/hari, momentum exit + statistik, trailing anti-spam, peringatan konfigurasi, auto-update."
   ]
 }

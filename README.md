@@ -4,7 +4,7 @@
 
 [![Download](https://img.shields.io/badge/Download-DashboardRX78.exe-2ea44f?logo=github)](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)
 
-**Versi 2.1.0** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
+**Versi 2.1.1** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
 
 > Distribusi dalam bentuk **executable Windows**. Source code tidak disertakan.
 > Screenshot di bawah memakai **akun demo** dan data contoh, bukan akun pengguna.
@@ -96,7 +96,7 @@ RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan e
   - Kartu modul TREND/ICT/ORB dengan status + toggle ON/OFF cepat.
 - **Pengaturan teknis**: Telegram (token/chat/enabled/test kirim), watchlist pair broker, MT5 Python reconnect, Demo Only, lisensi, tema dark/light, USD/IDR, tutup semua posisi.
 - **Kalkulator**: estimasi risiko posisi fixed lot 0.01.
-- **Telegram RX-78**: notifikasi HTML + snapshot PNG, command bot `/status`, `/analisa`, `/filters`, `/posisi`, `/momentum`, `/sinyal`, `/ping`, `/help`; poller mengabaikan timeout jaringan transient tanpa WARN.
+- **Telegram RX-78**: notifikasi HTML + snapshot PNG, command bot `/status`, `/analisa`, `/filters`, `/posisi`, `/momentum`, `/risk`, `/settings`, `/orb`, `/sinyal`, `/ping`, `/help`; menu bot didaftarkan dari satu daftar `TELEGRAM_COMMANDS`; poller mengabaikan timeout jaringan transient tanpa WARN.
 - **Auto-update EXE**: tombol **Cek update / Update sekarang** di Pengaturan + cek otomatis saat start; membaca `version.json` repo publik, unduh `DashboardRX78.exe`, verifikasi **SHA-256**, lalu restart otomatis via helper `.bat`.
 - **Lisensi offline Ed25519**: terikat akun MT5, clock anti-cheat lokal, mendukung lisensi Alpha Trade lama.
 
@@ -105,8 +105,13 @@ RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan e
 Setup di **Pengaturan → Telegram RX-78**: isi bot token dan chat ID, aktifkan, lalu **Tes kirim** dan **Simpan Telegram**.
 
 ```text
-/status  /analisa  /filters  /posisi  /momentum  /sinyal  /ping  /help
+/status  /analisa  /filters  /posisi  /momentum  /risk  /settings  /orb  /sinyal  /ping  /help
 ```
+
+- **`/momentum`** — status TP dinamis & SL+, skor momentum tiap posisi + alasan, statistik trigger/exit R/winrate/TP-SL+ hit.
+- **`/risk`** — kuota entry per modul (TREND/ICT/ORB), sizing fixed lot, guard risiko, margin, dan pemakaian batas harian ORB.
+- **`/settings`** — ringkasan pengaturan aktif: TREND, ICT, ORB, TP Dinamis & SL+, filter, Telegram.
+- **`/orb`** — status modul ORB: sesi aktif, kuota, batas harian, aksi & alasan siklus terakhir.
 
 ## Lisensi & Harga
 
@@ -147,7 +152,7 @@ Di **Pengaturan → Lisensi & aplikasi → Update aplikasi**:
 
 ## Release & Changelog
 
-- Versi terbaru: **2.1.0**
+- Versi terbaru: **2.1.1**
 - Download EXE: **[GitHub Releases](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)**
 - Changelog lengkap: **[CHANGELOG.md](CHANGELOG.md)** atau halaman **Releases**.
 - Setiap rilis menyertakan `DashboardRX78.exe` dan `version.json` sebagai asset release.
@@ -166,4 +171,4 @@ Di **Pengaturan → Lisensi & aplikasi → Update aplikasi**:
 
 ---
 
-**RX-78 Alpha Trade V2.1.0** · Free update · WhatsApp **+62 856-2712-193**
+**RX-78 Alpha Trade V2.1.1** · Free update · WhatsApp **+62 856-2712-193**
