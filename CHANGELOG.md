@@ -1,5 +1,13 @@
 # Changelog — RX-78 Alpha Trade
 
+## Changelog V2.4.0 (RX-78 Alpha Trade)
+
+- **TREND kini wajib konfirmasi pola candle sebelum entry** (`trend.require_candle_pattern=true`, default ON): setelah timing trigger (StochRSI cross / Bollinger bounce / reclaim MA20 / RSI 50) dan filter band/pullback lolos, engine memeriksa `candlestick.detect_patterns` pada TF entry (3 bar tertutup terakhir). Pola harus searah, bobot efektif ≥ `trend.candle_min_weight` (default 1), dan dengan `trend.candle_require_follow_through=true` (default) wajib dikonfirmasi bar tertutup berikutnya (`candlestick.follow_through`). Tanpa itu sinyal TREND ditahan (`Candle pattern belum ada` / `Candle pattern tanpa follow-through` / `Candle pattern lemah`).
+- Nama pola candle tampil di plan (`pola=hammer`), log/Telegram (`Pola candle: ...`), dan `/settings`; `/filters` & scanner ikut menampilkan alasan penolakan pola.
+- Field baru: `trend.require_candle_pattern`, `trend.candle_min_weight`, `trend.candle_require_follow_through` (3 field) → UI Pengaturan RX-78 menjadi **212 field / 13 grup**.
+- Studi kasus USDJPYm TREND H4→H1 17 Des 02:00 UTC: entry terjadi hanya dari `StochRSI bullish cross` (NF=5) tanpa follow-through pola; pada H1 01:00 ada pola `hammer` BUY tetapi belum dikonfirmasi bar berikutnya → dengan aturan V2.4.0 entry tersebut ditahan. Replay 4 entry TREND hari itu (EURAUDm, USDJPYm, GBPAUDm, EURCADm) semuanya terblokir oleh gate follow-through default.
+- Versi **2.4.0**.
+
 ## Changelog V2.3.1 (RX-78 Alpha Trade)
 
 - **Filter anti-whipsaw `NF opp disp` dihapus** — v2.3.1 mengembalikan **`NF opp disp` ke aturan default** (`nexfund.py`: displacement lawan dengan body ≥ body displacement sebelumnya, `mult=1.5`, `window=10` bar), karena aturan default dinilai lebih aman.
