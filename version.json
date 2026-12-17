@@ -1,15 +1,16 @@
 {
-  "version": "2.1.2",
+  "version": "2.2.0",
   "released": "2026-12-17",
-  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.1.2/DashboardRX78.exe",
-  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.1.2",
-  "sha256": "AF0050A56EB96DF90B3C65F53B0A09612CCB73F90EBBA3C7082E3AF3DE56B680",
-  "size": 37514605,
+  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.2.0/DashboardRX78.exe",
+  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.2.0",
+  "sha256": "F58947664E4083E2B406E74F77C805C63142942A394D8E57B79735275FD1BD8C",
+  "size": 37515618,
   "notes": [
-    "Rilis RX-78 Alpha Trade V2.1.2 (Dashboard RX-78).",
-    "Label TF entry eksplisit: notifikasi Telegram entry/signal/close jadi TREND · H4→H1 + baris HTF H4 · Entry TF H1; ICT · H1; ORB · M5.",
-    "/posisi & /momentum menampilkan TREND H4→H1; kartu posisi UI menampilkan tag TREND H4→H1; snapshot menambah entry_tf; log eksekusi TREND H4->H1.",
-    "Termasuk V2.1.1: menu bot 11 command (status, analisa, filters, posisi, momentum, risk, settings, orb, sinyal, ping, help).",
-    "Termasuk V2.1.0: kuota 15 (TREND 7 · ICT 5 · ORB 3), ORB ON London+NY cap 4/hari, momentum exit + jurnal/statistik, trailing anti-spam, peringatan konfigurasi, auto-update SHA-256."
+    "Rilis RX-78 Alpha Trade V2.2.0 (Dashboard RX-78).",
+    "Batas ICT per pair per TF dinaikkan dari 1 menjadi 2 (field baru ict.max_per_pair_tf=2; posisi + pending lintas arah; 0=OFF).",
+    "Entry ke-2 di pair+TF sama sekarang diizinkan selama kuota/guard lolos; entry ke-3 limit diblokir POS/PEND.",
+    "pattern_confirm menggantikan pending limit di TF sama seperlunya (slot posisi + 1 <= limit); kuota dikoreksi sesuai pending yang dibatalkan.",
+    "UI 209 field / 13 grup; /risk & /settings menampilkan maks 2/pair-TF; snapshot ict_max_per_pair_tf.",
+    "Termasuk V2.1.2 label HTF→Entry TF (TREND H4→H1), V2.1.1 menu bot 11 command, dan V2.1.0 kuota 15/ORB cap 4/momentum exit/auto-update."
   ]
 }

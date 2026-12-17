@@ -1,5 +1,13 @@
 # Changelog — RX-78 Alpha Trade
 
+## Changelog V2.2.0 (RX-78 Alpha Trade)
+
+- **Batas ICT per pair per TF dinaikkan 1 → 2**: field baru `ict.max_per_pair_tf=2`; entry aktif = posisi + pending pada pair+TF sama, lintas arah (BUY/SELL dihitung sama). Sebelumnya 1 entry langsung memblokir `POS/PEND`; sekarang 2 entry masih boleh, entry ke-3 (mode limit) diblokir `POS/PEND`.
+- **`pattern_confirm` lebih pintar**: dapat menggantikan pending limit di TF sama **seperlunya** (tidak selalu membatalkan semua pending) selama slot posisi masih cukup (`jumlah posisi + 1 ≤ max_per_pair_tf`); posisi yang sudah terbuka di TF sama tidak bisa digantikan.
+- Kuota entry dikoreksi sesuai jumlah pending yang benar-benar dibatalkan; `ict.max_per_pair_tf=0` berarti OFF/tanpa batas per pair-TF.
+- UI Pengaturan RX-78 menjadi **209 field / 13 grup**; `/risk` & `/settings` menampilkan batas `maks 2/pair-TF`; snapshot menambah `ict_max_per_pair_tf`.
+- Versi **2.2.0**.
+
 ## Changelog V2.1.2 (RX-78 Alpha Trade)
 
 - **Label TF entry eksplisit di semua laporan**:
