@@ -1,4 +1,19 @@
-# Changelog — Alpha Trade
+# Changelog — RX-78 Alpha Trade
+
+## Changelog V2.0.0 (RX-78 Alpha Trade)
+
+- **Rename & engine baru**: HFT/Alpha Trade lama diganti penuh dengan **RX-78 AlphaTrend ICT** di aplikasi desktop **Dashboard RX-78** (pywebview + WebView2, tanpa port HTTP); UI neumorphism dark/light dipertahankan.
+- **TREND multi-TF D1–M5**: prioritas TF besar, pasangan HTF→entry, MA/ADX/RSI/StochRSI, filter anti-telat, confidence ≥ 4/5, NexFund + NexFund 428.
+- **ICT Breaker multi-TF**: sweep, BOS x2 + filter volume BOS lambat, CISD, breaker/FVG, OTE, confluence; stacking antar-TF per pair.
+- **Entry mode ICT \oth\ (default)**: \pattern_confirm\ dan \limit\ berjalan bersamaan. Pattern confirm entry market setelah pola candle + follow-through dan membatalkan pending limit di TF yang sama; limit memakai pending order FVG/breaker lewat transport Python native.
+- **Fixed lot 0.01**, kuota total 10 (TREND 7 + ICT dasar 3, prioritas ICT mengisi sisa kapasitas), multi-posisi lintas pair.
+- **Scanning 24 jam all-session** (H ALL SESSION\); filter sesi/rollover dapat diubah dari UI.
+- **191 setting / 12 grup editable dari UI** + Advanced JSON, live apply tanpa restart, reset default, toggle modul TREND/ICT/ORB, kalkulator fixed lot.
+- **Transport MT5 Python native saja** — pending order, cancel, expiry, fill detection; MCP dinonaktifkan.
+- **Telegram RX-78** (\/status /analisa /filters /posisi /sinyal /ping /help\) + snapshot PNG.
+- **Lisensi Ed25519** dipertahankan (kompatibel key lama), **Demo Only default ON**, engine mulai **STANDBY**.
+- Halaman: Dashboard, Riwayat trade, Kalender P&L, Log aktivitas, Scanner & Sinyal, Pengaturan RX-78, Pengaturan, Kalkulator.
+
 
 ## Changelog V1.5.16
 

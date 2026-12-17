@@ -1,135 +1,99 @@
-# Alpha Trade
+# RX-78 Alpha Trade
 
-**Aplikasi MT5 multi-strategy — Alpha Trade, SMC Confluence, SMC Trend, dan Intraday — dengan GUI modern, guardrails berlapis, dan kontrol penuh via Telegram.**
+**Aplikasi desktop Windows untuk MetaTrader 5 — engine RX-78 AlphaTrend ICT di dalam Dashboard RX-78 (neumorphism dark/light) dengan kontrol penuh atas 191 setting, guardrails berlapis, dan notifikasi Telegram.**
 
-[![Download](https://img.shields.io/badge/Download-AlphaTrade.exe-2ea44f?logo=github)](https://github.com/fataakromulmuttaqin/Alpha-Trade-Release/releases/latest)
+[![Download](https://img.shields.io/badge/Download-DashboardRX78.exe-2ea44f?logo=github)](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)
 
-**Versi 1.5.16** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
+**Versi 2.0.0** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
 
 > Distribusi dalam bentuk **executable Windows**. Source code tidak disertakan.
-> Screenshot di bawah memakai **data demo**, bukan akun pengguna.
+> Screenshot di bawah memakai **akun demo** dan data contoh, bukan akun pengguna.
 
 ## Download & Jalankan
 
-1. Download **`AlphaTrade.exe`** dari halaman **[Releases](https://github.com/fataakromulmuttaqin/Alpha-Trade-Release/releases/latest)**.
-2. Letakkan di folder yang bisa ditulis (contoh: `D:\Alpha-Trade`), **bukan** `Program Files`.
+1. Download **`DashboardRX78.exe`** dari halaman **[Releases](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)**.
+2. Letakkan di folder yang bisa ditulis (contoh: `D:\RX78-Alpha-Trade`), **bukan** `Program Files`.
 3. Pastikan **MetaTrader 5** sudah terpasang, login, dan **Algo Trading ON** (`Ctrl+E`).
-4. **Double-click `AlphaTrade.exe`**.
-5. Backend log tampil saat load. Di gerbang lisensi console tetap terlihat agar error MT5 terbaca; setelah dashboard terbuka console otomatis disembunyikan dari layar dan taskbar.
-6. Jika belum punya lisensi, window **Aktivasi Lisensi** muncul sebelum dashboard. Paste key `ATLIC1...` lalu klik **Aktifkan**.
-7. Pilih pair dari **daftar pair broker** (bukan ketik manual), lalu klik **Simpan pair**.
-8. Buka **Pengaturan Algo → Strategi**. Ada 4 strategi: **Alpha Trade**, **SMC Confluence**, **SMC Trend**, dan **Intraday**.
-9. Klik **ARM** pada strategi yang ingin dijalankan. Bisa satu, dua, atau semuanya sekaligus; **STANDBY** untuk menghentikan entry baru.
+4. **Double-click `DashboardRX78.exe`**.
+5. Jika belum punya lisensi, window **Aktivasi Lisensi** muncul sebelum dashboard. Paste key `ATLIC1...` lalu klik **Aktifkan**. Lisensi Alpha Trade lama tetap berlaku.
+6. Pilih pair dari **daftar pair broker** di **Pengaturan → Pair aktif** (bukan ketik manual), lalu simpan.
+7. Engine selalu mulai dalam mode **STANDBY**. Klik switch **ARM** di header (dengan konfirmasi) untuk mengizinkan auto-trade.
+8. **Demo Only** aktif secara default; akun real butuh persetujuan eksplisit (`--allow-real` saat menjalankan dari sumber).
 
 **Tidak perlu Python, pip, atau installer.** Cukup Windows 10/11 64-bit + MT5 + WebView2 (sudah bawaan Windows 10/11).
 
-**File:** `AlphaTrade.exe` · **90,033,381 bytes** · **SHA-256** `836649EC4A7F39B4C4D885DBE7A66BF08F1860D87439532565BF2B9F57284733`
+**File:** `DashboardRX78.exe` · **37,466,667 bytes** · **SHA-256** `F3A71EACE60528B35DC37722AEF682F30CED23C09560B3CC4284FA6C498C4DC8`
 
 ## Tampilan
 
-![Dashboard Scalping — Alpha Trade, SMC Confluence, SMC Trend, Intraday](docs/screens/alpha_scalping.png)
+![Dashboard RX-78 — dark](docs/screens/dashboard_rx78.png)
 
-![Kontrol strategi — ARM/STANDBY per engine dan stats per strategi](docs/screens/multi_strategy_control.png)
+![Dashboard RX-78 — light](docs/screens/dashboard_rx78_light.png)
 
-![Pengaturan per strategi — pair, sesi, risiko, cap SMC](docs/screens/multi_strategy_settings.png)
+![Pengaturan RX-78 — 191 field / 12 grup + Advanced JSON](docs/screens/settings_rx78.png)
 
-![Riwayat trade dengan tag A / SMC / SMC-T / Intraday](docs/screens/history_engine_tags.png)
+![Scanner & Sinyal — status TREND, ICT, ORB, kuota entry per pair](docs/screens/scanner_rx78.png)
 
-![Intraday Trading](docs/screens/alpha_intraday_trading.png)
+![Pengaturan teknis — Telegram, MT5 Python, watchlist pair, tema](docs/screens/pengaturan_rx78.png)
 
-![Intraday Dashboard — gabungan Scalping + Intraday](docs/screens/alpha_intraday_dashboard.png)
+> Screenshot memakai akun demo dan kredensial Telegram disensor.
 
-![News & Kalender Ekonomi](docs/screens/alpha_news.png)
+## Modul Strategi RX-78
 
-![Zona & Risk](docs/screens/alpha_zones.png)
+RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan engine **RX-78 AlphaTrend ICT**:
 
-![Pengaturan Intraday + preset risiko](docs/screens/alpha_intraday_settings.png)
+### TREND multi-timeframe (D1–M5, prioritas TF besar)
+- Timeframe default `M5, M15, M30, H1, H4, D1`; prioritas **D1 > H4 > H1 > M30 > M15 > M5**.
+- Pasangan HTF → entry: `D1→H4`, `H4→H1`, `H1→M15`, `M30→M15`, `M15→M5`, `M5→M5`.
+- HTF: MA5/MA20, slope MA20, ADX/DI; LTF: MA, Bollinger Band, RSI 14, StochRSI.
+- Filter anti-telat (band + pullback MA20), confidence ≥ 4/5, NexFund + NexFund 428 per TF terpilih.
+- Manajemen mengikuti TF posisi: exit trend loss, exit momentum, trailing ATR, break-even struktural, partial TP (lot 0.01 otomatis single leg), pyramiding.
 
-## Empat Strategi dalam Satu UI
+### ICT Breaker multi-TF
+- Timeframe `M5..D1`, prioritas **D1 > H4 > H1 > M30 > M15 > M5**; posisi antar-TF pada pair yang sama diizinkan (kunci hanya TF yang sama).
+- Sweep HOD/LOD / candle sebelumnya, BOS x2 + filter volume BOS lambat, CISD, breaker/FVG, OTE, confluence.
+- **Entry mode default `both`**: `pattern_confirm` dan `limit` berjalan **bersamaan**.
+  - `pattern_confirm` menunggu pola candle + follow-through lalu entry market. Bila ada pending limit di pair + TF yang sama, pending tersebut dibatalkan lebih dulu agar tidak dobel posisi.
+  - `limit` memasang pending order di level FVG/breaker (`TRADE_ACTION_PENDING`), lengkap dengan expiry, daftar pending, cancel, dan fill detection.
+  - Mode tunggal `pattern_confirm` atau `limit` tetap bisa dipilih di **Pengaturan RX-78**.
 
-Sejak **V1.5.0**, empat strategi tersedia dalam satu dashboard dan bisa di-ARM/STANDBY sendiri-sendiri:
+### ORB sesi (default OFF)
+- Range awal sesi di M5, breakout close, filter volume, SL mid/opposite, TP `target_r`, flat akhir sesi.
 
-- **Alpha Trade** — default: EMA9/21 pullback M1 + range Asia + filter H1/regime.
-- **SMC Confluence** — demo-only: SMC no-sweep **M15 + H1**, SL zona/sweep, TP 2R.
-- **SMC Trend** — demo-only: SMC **M5 + M15** + filter regime **ADX H1 ≥20 / slope ±0,10**.
-- **Intraday** — SMC intraday multi-asset 5-gate, TP1/TP2, auto-BE, trailing ATR.
+### Lot, kuota entry & prioritas ICT
+- **Fixed lot 0.01**: default `risk.mode="fixed"`, `risk.fixed_lot=0.01`; bila broker tidak mendukung 0.01 entry ditolak `MIN LOT`.
+- **Multi-posisi lintas pair**: posisi + pending dihitung global.
+- **Kuota entry**:
+  - Total entry aktif **10** (TREND + ICT + ORB).
+  - **TREND maksimal 7**, menyisakan slot ICT.
+  - **ICT dasar 3**; bila sinyal ICT lebih banyak, ICT diprioritaskan dan mengisi sisa kapasitas total sampai 10.
+  - Antrean global **ICT > TREND > ORB**, lalu prioritas TF besar dan skor/confidence.
+- Guard harian/mingguan, berita, sesi/rollover, spread, korelasi silang, data bridge, makro/COT/sentimen tetap tersedia dan bisa diubah.
+- **Scanning 24 jam all-session** (`ict.session_mode=all`, `filters.session_filter=false`, `filters.avoid_rollover=false`) — label sesi **24H ALL SESSION**.
+- **Transport MT5 Python native saja**: pending order, cancel, expiry, dan fill detection berjalan lewat paket `MetaTrader5`; MCP dinonaktifkan.
 
-User bisa mengaktifkan **satu, dua, tiga, atau semuanya sekaligus**. Status ARM tersimpan dan dipulihkan saat restart.
+## Fitur Dashboard RX-78
 
-Setiap strategi punya pengaturan sendiri: **pair, risk, lot, sesi, filter, max open/cap, news, dan exit**. Di **Pengaturan Algo → Edit pengaturan**, pilih **Alpha / SMC / SMC Trend**; halaman Intraday punya pengaturan sendiri.
-
-Kartu **Strategi** menampilkan status, posisi, P/L hari ini, PF, dan tabel **stats all-time per strategi** (trade, WR, PF, net P/L, max DD). Riwayat trade diberi tag **A / SMC / SMC-T / Intraday**, dan laporan Telegram menampilkan ringkasan semua engine.
-
-Batas default: SMC Confluence **4 M15 + 2 H1**, SMC Trend **4 M5 + 2 M15**. Keduanya demo-only.
-
-![Kontrol strategi dan stats per engine](docs/screens/multi_strategy_control.png)
-
-![Pengaturan per strategi](docs/screens/multi_strategy_settings.png)
-
-## Fitur GUI
-
-- **Neumorphism dark & light**, palet 60-30-10. Hijau/merah hanya untuk P&L.
-- **Responsif**: window menyesuaikan ukuran monitor, bisa di-resize manual (minimum 760×520). Di layar kecil sidebar menjadi drawer.
-- **Dual mode**: pilih **Scalping** atau **Intraday** di sidebar; tiap mode punya ARMED/STANDBY sendiri dan boleh aktif bersamaan.
-- **Multi-strategy Scalping**: **Alpha Trade**, **SMC Confluence**, dan **SMC Trend** (dua SMC demo-only), masing-masing dengan ARM/STANDBY, config, stats, dan tag riwayat sendiri.
-- **Rekonsiliasi close broker**: posisi yang ditutup manual di MT5 atau otomatis saat restart tetap masuk journal dan statistik, termasuk deal exit bermagic 0.
-- **Dashboard lengkap**: net P&L, winrate, profit factor, max drawdown, total trade, P&L hari ini, kurva ekuitas, kalender harian, posisi terbuka, sinyal per pair, dan log live.
-- **Intraday**: chart candle, zona, News, Zona & Risk, dan Pengaturan Intraday; equity/calendar dengan toggle **Semua**.
-- **Preset risiko Intraday**: **Konservatif / Moderat / Agresif / Custom**; semua parameter tetap bisa diubah manual.
-- **Export PNG**: tersedia di Scalping dan Intraday — preview share card 2160×2160, **Simpan sebagai**, simpan cepat, salin gambar, dan share WhatsApp/Telegram/X. Nomor WhatsApp tidak lagi dicetak di gambar.
-- **Tombol refresh** di header untuk memuat ulang data kapan saja.
-- **Sinyal & kondisi live**: status sinyal dan kondisi pasar diperbarui tiap siklus; jam update ditampilkan di kartu sinyal.
-- **Market Regime**: panel ringkas per pair dengan label TRENDING UP / DOWN, SIDEWAYS, MIXED, atau CHOPPY, plus ringkasan jumlah regime di dashboard.
-- **Asia range**: zona retracement bisa diatur; default 0,236–0,618, preferensi hasil optimasi 0,236–0,750.
-- **Indikator Algo ON/OFF**: chip di header + banner peringatan jika mode **ARMED** tetapi AutoTrading MT5 mati.
-- **Riwayat trade** dengan filter periode/pair + export CSV.
-- **Intraday journal & log**: halaman Riwayat, Kalender, dan Log khusus Intraday; filter, export CSV, dan log sinyal/entry/close/status engine.
-- **Kalender P&L** per hari (WIB); klik tanggal untuk melihat detail trade hari itu.
-- **Log aktivitas** dengan filter level, pencarian, dan auto-scroll.
-- **Pair picker**: daftar pair tradable dari broker, pencarian + checkbox, maksimal 12.
-- **Indikator MT5**: pill kecil di header — **MT5 online**, **MT5 offline**, atau **AutoTrading off**.
-- **Mata uang akun**: nominal mengikuti mata uang akun MT5 (USD/IDR). Toggle USD/IDR mengonversi dua arah memakai kurs terbaru.
-- **Gerbang lisensi GUI** sebelum MT5/dashboard; satu lisensi **Alpha Trade** berlaku untuk mode **Scalping & Intraday**.
-- **Auto-update GUI**: cek versi baru, download, verifikasi SHA-256, restart otomatis. Gratis untuk pengguna lisensi.
-- **Pengaturan Algo per strategi**: pair, sesi, risk, fixed lot, SL/TP, filter, cap SMC, spread, news, exit, dan batas eksekusi disimpan terpisah untuk Alpha/SMC/SMC Trend.
-- **Reset default**: mengembalikan parameter engine yang sedang dipilih. Pair dan konfigurasi teknis tidak diubah.
-- **Mode risk Fixed / Adaptive** di Pengaturan Algo; input risk tambahan muncul saat Adaptive dipilih.
-- **Telegram di Pengaturan**: token/chat/user, interval report, tombol tes kirim.
-
-## Guardrails
-
-| Guardrail | Default |
-|---|---:|
-| Risk per trade | 0.1% (fixed; adaptive off) |
-| Max posisi | 12 (2 per pair) |
-| Session | ALL |
-| Daily stop | 2% |
-| Peak trailing stop | 3% dari puncak hari |
-| Max entry | 6/menit · 45/jam |
-| Cooldown per pair | 45 detik |
-| Loss beruntun | cooldown 15 menit + risk throttle |
-
-> Default aplikasi: risk **0,1%** (adaptive off), max **12** posisi (**2** per pair), session **ALL**.
->
-> Semua default bisa diubah di **Pengaturan** atau lewat Telegram.
-
+- **UI desktop native** (pywebview + WebView2, tanpa port HTTP) dengan **neumorphism dark & light**, responsif (minimum 760×520).
+- **Dashboard**: status strip, 6 KPI (Net P&L 30 hari, winrate, profit factor, max drawdown, total trade, P&L hari ini), kurva ekuitas (export PNG), kalender P&L, posisi terbuka + pending, riwayat trade, scanner RX-78, margin & exposure, log aktivitas.
+- **Halaman lengkap**: Dashboard, Riwayat trade (filter periode/pair + CSV), Kalender P&L, Log aktivitas (filter/cari/auto-scroll), Scanner & Sinyal, **Pengaturan RX-78**, Pengaturan, Kalkulator.
+- **Semua setting dari UI**: **191 field / 12 grup** dibuat dinamis dari schema — Umum/Watchlist, History, Risk, Filters, TREND, ORB, ICT, NexFund, NexFund428, Partial TP, Pyramiding, Telegram.
+  - Kontrol otomatis: switch ON/OFF, angka int/float, select enum, teks/daftar, textarea JSON untuk map, password untuk token Telegram.
+  - Pencarian setting, **Simpan & Terapkan Semua** (live apply ke engine tanpa restart, tulis atomik `config.json`), **Muat ulang**, **Reset default** (pair, path MT5, kredensial Telegram dipertahankan).
+  - **Advanced JSON** untuk edit seluruh `config.json`; token Telegram disensor saat tampil dan tidak menimpa token lama bila dikosongkan.
+  - Kartu modul TREND/ICT/ORB dengan status + toggle ON/OFF cepat.
+- **Pengaturan teknis**: Telegram (token/chat/enabled/test kirim), watchlist pair dari broker, MT5 Python reconnect, Demo Only, lisensi, tema dark/light, USD/IDR, tutup semua posisi.
+- **Kalkulator**: estimasi risiko posisi fixed lot 0.01.
+- **Telegram RX-78**: notifikasi HTML + snapshot PNG, command bot `/status`, `/analisa`, `/filters`, `/posisi`, `/sinyal`, `/ping`, `/help`.
+- **Lisensi offline Ed25519**: terikat akun MT5, clock anti-cheat lokal, mendukung lisensi Alpha Trade lama.
 
 ## Telegram
 
-Setup di **Pengaturan → Telegram**: isi bot token, chat ID, user ID, lalu **Simpan** dan **Tes kirim**.
-
-Perintah utama:
+Setup di **Pengaturan → Telegram RX-78**: isi bot token dan chat ID, aktifkan, lalu **Tes kirim** dan **Simpan Telegram**.
 
 ```text
-/status /arm /standby /report /trades /stats /positions
-/calendar /logs /settings
-/session /risk /risklow /adaptive /partial /news
-/daily /peak /maxopen /maxpair /interval
-/pairs /theme /currency /closeall confirm
-/quality /shadow /help
+/status  /analisa  /filters  /posisi  /sinyal  /ping  /help
 ```
-
-`/report`, `/positions`, `/stats`, dan `/status` menampilkan ringkasan **semua engine**. Perubahan `/theme` dan `/currency` langsung terlihat di GUI; setting tersimpan dan dipakai lagi saat restart.
 
 ## Lisensi & Harga
 
@@ -144,28 +108,28 @@ Perintah utama:
 
 **Pembelian via WhatsApp:** **[+62 856-2712-193](https://wa.me/628562712193)**
 
-- **1 lisensi untuk 2 mode**: Scalping dan Intraday, dengan satu layar aktivasi Alpha Trade.
+- Satu lisensi untuk aplikasi RX-78 Alpha Trade (Dashboard RX-78).
 - Lisensi offline Ed25519, terikat ke akun MT5 saat verifikasi.
 - UI menampilkan key tersensor + sisa masa aktif.
 - Lisensi expired / akun MT5 tidak cocok / jam PC dimundurkan → aplikasi terkunci.
 
-## Update
+## Catatan Penting
 
-Buka **Pengaturan → Cek update**, atau biarkan aplikasi mengecek saat start. Jika ada versi baru:
-
-- Tampil catatan rilis + pilihan **Nanti / Update sekarang**.
-- Download EXE baru, verifikasi SHA-256, lalu restart otomatis.
-- Data, lisensi, journal, dan konfigurasi Telegram tetap aman.
-
-**Free update** untuk semua pengguna lisensi.
+- **Engine selalu mulai STANDBY** — ARM hanya setelah Anda yakin dengan pengaturan dan pair.
+- **Demo Only default ON** — cocok untuk eksperimen dan validasi statistik.
+- **Fixed lot 0.01** — entry ditolak bila broker tidak mendukung lot minimum 0.01.
+- Faktor konfluensi adalah **bobot skor, bukan probabilitas**. NexFund/NexFund 428 belum walk-forward tervalidasi.
+- `tick_volume` MT5 adalah proxy jumlah tick, bukan volume interbank.
+- Hasil historis bukan jaminan kinerja masa depan. Uji di akun demo dan pahami risiko sebelum akun real.
+- Jangan tutup aplikasi saat posisi terbuka tanpa memastikan SL/TP broker sudah aktif.
+- Source code tidak disertakan dalam distribusi publik.
 
 ## Release & Changelog
 
-- Versi terbaru: **1.5.16**
-- Download EXE: **[GitHub Releases](https://github.com/fataakromulmuttaqin/Alpha-Trade-Release/releases/latest)**
+- Versi terbaru: **2.0.0**
+- Download EXE: **[GitHub Releases](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)**
 - Changelog lengkap: **[CHANGELOG.md](CHANGELOG.md)** atau halaman **Releases**.
-- Setiap rilis menyertakan `AlphaTrade.exe` sebagai asset yang bisa langsung diunduh.
-- Auto-update memakai asset rilis yang sama dan memverifikasi SHA-256.
+- Setiap rilis menyertakan `DashboardRX78.exe` sebagai asset yang bisa langsung diunduh.
 
 ## Troubleshooting
 
@@ -174,18 +138,10 @@ Buka **Pengaturan → Cek update**, atau biarkan aplikasi mengecek saat start. J
 | GUI tidak terbuka | Pastikan WebView2 Runtime terpasang (biasanya sudah di Windows 10/11). |
 | MT5 offline | Buka MT5, login, dan nyalakan **Algo Trading** (`Ctrl+E`). |
 | Lisensi ditolak | Pastikan key benar, akun MT5 sesuai, dan jam PC tidak dimundurkan. |
-| Telegram tidak mengirim | Jalankan `/start` ke bot, cek Chat ID/User ID di Pengaturan, lalu **Tes kirim**. |
-| Pair tidak muncul | Refresh daftar pair di Pengaturan; pastikan pair tradable di Market Watch. |
+| Telegram tidak mengirim | Jalankan `/start` ke bot, cek Chat ID di Pengaturan, lalu **Tes kirim**. |
+| Pair tidak muncul | Klik **Pilih pair** di Pengaturan; pastikan pair tradable di Market Watch. |
 | Ingin lihat log | **Log aktivitas** di sidebar, atau buka folder `data/logs`. |
-
-## Catatan
-
-- Aplikasi ini alat bantu eksekusi, **bukan jaminan profit**. Trading memiliki risiko.
-- Selalu uji di akun demo sebelum akun real.
-- Jangan tutup aplikasi saat posisi terbuka tanpa memastikan SL/TP broker sudah aktif.
-- Source code tidak disertakan dalam distribusi publik.
 
 ---
 
-**Alpha Trade V1.5.16** · Free update · WhatsApp **+62 856-2712-193**
-
+**RX-78 Alpha Trade V2.0.0** · Free update · WhatsApp **+62 856-2712-193**

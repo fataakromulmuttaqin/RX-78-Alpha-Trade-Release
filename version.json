@@ -1,15 +1,17 @@
 {
-  "version": "1.5.16",
-  "released": "2026-12-11",
-  "exe": "https://github.com/fataakromulmuttaqin/Alpha-Trade-Release/releases/download/v1.5.16/AlphaTrade.exe",
-  "release": "https://github.com/fataakromulmuttaqin/Alpha-Trade-Release/releases/tag/v1.5.16",
-  "sha256": "45CE04200263E87DDD6ED629FCAF7377E0CE7DDF06322F768DA01B9F7786AF9A",
-  "size": 40582099,
+  "version": "2.0.0",
+  "released": "2026-12-17",
+  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.0.0/DashboardRX78.exe",
+  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.0.0",
+  "sha256": "F3A71EACE60528B35DC37722AEF682F30CED23C09560B3CC4284FA6C498C4DC8",
+  "size": 37466667,
   "notes": [
-    "Rilis Alpha Trade V1.5.16.",
-    "Telegram /stats kini menampilkan edge check: Sharpe, PSR, DSR per pair dan gabungan.",
-    "Laporan harian straddle_edge_report.py + run_edge_report.bat (Markdown/JSON, opsi Telegram).",
-    "Backtest riset GARCH(1,1) vs ATR ratio untuk XAU/EUR.",
-    "Tidak ada perubahan perilaku entry/exit Straddle live."
+    "Rilis RX-78 Alpha Trade V2.0.0 (Dashboard RX-78).",
+    "Engine RX-78 AlphaTrend ICT: TREND multi-TF D1–M5, ICT Breaker multi-TF, ORB sesi (default OFF), NexFund + NexFund 428.",
+    "Entry mode ICT default 'both': pattern_confirm dan limit pending berjalan bersamaan.",
+    "Fixed lot 0.01, kuota entry total 10 (TREND 7 + ICT dasar 3, prioritas ICT), multi-posisi lintas pair.",
+    "Scanning 24 jam all-session (24H ALL SESSION) dan transport MT5 Python native saja.",
+    "Dashboard desktop neumorphism dark/light dengan 191 setting / 12 grup editable + Advanced JSON, live apply tanpa restart.",
+    "Lisensi Ed25519 kompatibel key lama, Demo Only default ON, engine mulai STANDBY."
   ]
 }
