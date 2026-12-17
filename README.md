@@ -4,7 +4,7 @@
 
 [![Download](https://img.shields.io/badge/Download-DashboardRX78.exe-2ea44f?logo=github)](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)
 
-**Versi 2.1.1** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
+**Versi 2.1.2** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
 
 > Distribusi dalam bentuk **executable Windows**. Source code tidak disertakan.
 > Screenshot di bawah memakai **akun demo** dan data contoh, bukan akun pengguna.
@@ -48,6 +48,7 @@ RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan e
 - HTF: MA5/MA20, slope MA20, ADX/DI; LTF: MA, Bollinger Band, RSI 14, StochRSI.
 - Filter anti-telat (band + pullback MA20), confidence ≥ 4/5, NexFund + NexFund 428 per TF terpilih.
 - Manajemen mengikuti TF posisi: exit trend loss, exit momentum, trailing ATR dengan langkah minimum **1 pip** dan jeda **20 detik** (mencegah spam modify SL), break-even struktural, partial TP (lot 0.01 otomatis single leg; butuh lot ≥0.02 agar TP1 + runner terpecah), pyramiding.
+- **Label TF eksplisit**: notifikasi entry/signal/close Telegram, `/posisi`, `/momentum`, kartu posisi UI, dan log eksekusi menampilkan **HTF → Entry TF** — mis. `TREND · H4→H1` + `HTF: H4 · Entry TF: H1`, kartu posisi `TREND H4→H1`, log `TREND H4->H1`, ICT `ICT · H1`, ORB `ORB · M5`.
 
 ### ICT Breaker multi-TF
 - Timeframe `M5..D1`, prioritas **D1 > H4 > H1 > M30 > M15 > M5**; posisi antar-TF pada pair sama diizinkan (kunci hanya TF yang sama).
@@ -152,7 +153,7 @@ Di **Pengaturan → Lisensi & aplikasi → Update aplikasi**:
 
 ## Release & Changelog
 
-- Versi terbaru: **2.1.1**
+- Versi terbaru: **2.1.2**
 - Download EXE: **[GitHub Releases](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)**
 - Changelog lengkap: **[CHANGELOG.md](CHANGELOG.md)** atau halaman **Releases**.
 - Setiap rilis menyertakan `DashboardRX78.exe` dan `version.json` sebagai asset release.
@@ -171,4 +172,4 @@ Di **Pengaturan → Lisensi & aplikasi → Update aplikasi**:
 
 ---
 
-**RX-78 Alpha Trade V2.1.1** · Free update · WhatsApp **+62 856-2712-193**
+**RX-78 Alpha Trade V2.1.2** · Free update · WhatsApp **+62 856-2712-193**

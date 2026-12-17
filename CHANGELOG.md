@@ -1,5 +1,15 @@
 # Changelog — RX-78 Alpha Trade
 
+## Changelog V2.1.2 (RX-78 Alpha Trade)
+
+- **Label TF entry eksplisit di semua laporan**:
+  - Telegram entry/signal/close: `METODE: TREND · H4→H1` + baris `HTF: H4 · Entry TF: H1` (ICT `ICT · H1`, ORB `ORB · M5`).
+  - `/posisi` & `/momentum`: mis. `TREND H4→H1 · USDJPYm · BUY`.
+  - Kartu posisi UI: tag `TREND H4→H1`; snapshot posisi/order menambah field `entry_tf`.
+  - Log eksekusi TREND: `TREND H4->H1 ...`.
+- Tetap termasuk V2.1.1: menu bot 11 command (`/momentum`, `/risk`, `/settings`, `/orb`, dll.) & seluruh fitur V2.1.0.
+- Versi **2.1.2**.
+
 ## Changelog V2.1.1 (RX-78 Alpha Trade)
 
 - **Menu command Telegram diperbaiki**: daftar command dipusatkan di `engine.TELEGRAM_COMMANDS` dan dipakai saat engine connect maupun rebuild Telegram — sebelumnya menu bot masih 7 command lama sehingga `/momentum` tidak muncul di menu meski handler-nya sudah ada.

@@ -1,15 +1,15 @@
 {
-  "version": "2.1.1",
+  "version": "2.1.2",
   "released": "2026-12-17",
-  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.1.1/DashboardRX78.exe",
-  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.1.1",
-  "sha256": "F24671145587490D33C2CF34F1D4DD151A7CC3C96DF7740C0034A4B734B51174",
-  "size": 37513483,
+  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.1.2/DashboardRX78.exe",
+  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.1.2",
+  "sha256": "AF0050A56EB96DF90B3C65F53B0A09612CCB73F90EBBA3C7082E3AF3DE56B680",
+  "size": 37514605,
   "notes": [
-    "Rilis RX-78 Alpha Trade V2.1.1 (Dashboard RX-78).",
-    "Fix menu command Telegram: daftar terpusat TELEGRAM_COMMANDS dipakai saat connect & rebuild; /momentum kini muncul di menu bot.",
-    "Command baru: /momentum (TP dinamis & SL+), /risk (kuota, sizing, guard, margin), /settings (ringkasan pengaturan aktif), /orb (sesi, kuota, batas harian ORB).",
-    "Menu bot: 11 command — status, analisa, filters, posisi, momentum, risk, settings, orb, sinyal, ping, help.",
-    "Termasuk seluruh fitur V2.1.0: kuota 15 (7/5/3), ORB ON London+NY cap 4/hari, momentum exit + statistik, trailing anti-spam, peringatan konfigurasi, auto-update."
+    "Rilis RX-78 Alpha Trade V2.1.2 (Dashboard RX-78).",
+    "Label TF entry eksplisit: notifikasi Telegram entry/signal/close jadi TREND · H4→H1 + baris HTF H4 · Entry TF H1; ICT · H1; ORB · M5.",
+    "/posisi & /momentum menampilkan TREND H4→H1; kartu posisi UI menampilkan tag TREND H4→H1; snapshot menambah entry_tf; log eksekusi TREND H4->H1.",
+    "Termasuk V2.1.1: menu bot 11 command (status, analisa, filters, posisi, momentum, risk, settings, orb, sinyal, ping, help).",
+    "Termasuk V2.1.0: kuota 15 (TREND 7 · ICT 5 · ORB 3), ORB ON London+NY cap 4/hari, momentum exit + jurnal/statistik, trailing anti-spam, peringatan konfigurasi, auto-update SHA-256."
   ]
 }
