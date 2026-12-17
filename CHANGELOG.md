@@ -1,5 +1,12 @@
 # Changelog — RX-78 Alpha Trade
 
+## Changelog V2.4.1 (RX-78 Alpha Trade)
+
+- **Veto cross-asset dinonaktifkan default** (`filters.cross_asset_veto=false`) — cross-asset sekarang **info saja**: `filters.use_cross_asset=true` tetap menghitung bias USD dari proxy `USDJPYm` D1 (close vs MA20 + slope MA20) dan komoditas `XAUUSDm`, tetapi sinyal yang berlawanan arah **tetap dieksekusi** selama filter lain lolos.
+- Info cross tampil sebagai `Info Cross-Asset: CROSS lawan arah (info saja, tetap eksekusi): bias pair ... vs BUY/SELL ... · USD ... (USDJPYm D1 ...) · komoditas ...` di log eksekusi/signal, notifikasi Telegram entry/signal, dan ringkasan `/settings`. Label field UI diperjelas: `filters.use_cross_asset` = hitung info; `filters.cross_asset_veto` = veto (OFF default).
+- Perilaku `CROSS` sebagai alasan blokir tetap tersedia bila `cross_asset_veto=true` diubah manual via Pengaturan RX-78.
+- Versi **2.4.1**.
+
 ## Changelog V2.4.0 (RX-78 Alpha Trade)
 
 - **TREND kini wajib konfirmasi pola candle sebelum entry** (`trend.require_candle_pattern=true`, default ON): setelah timing trigger (StochRSI cross / Bollinger bounce / reclaim MA20 / RSI 50) dan filter band/pullback lolos, engine memeriksa `candlestick.detect_patterns` pada TF entry (3 bar tertutup terakhir). Pola harus searah, bobot efektif ≥ `trend.candle_min_weight` (default 1), dan dengan `trend.candle_require_follow_through=true` (default) wajib dikonfirmasi bar tertutup berikutnya (`candlestick.follow_through`). Tanpa itu sinyal TREND ditahan (`Candle pattern belum ada` / `Candle pattern tanpa follow-through` / `Candle pattern lemah`).

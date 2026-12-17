@@ -1,16 +1,15 @@
 {
-  "version": "2.4.0",
+  "version": "2.4.1",
   "released": "2026-12-17",
-  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.4.0/DashboardRX78.exe",
-  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.4.0",
-  "sha256": "B9CA05E09C5EA59BE7F04BAD9716F9533093C2EBD8AFFFD3D6E7A55935B361A2",
-  "size": 37518745,
+  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.4.1/DashboardRX78.exe",
+  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.4.1",
+  "sha256": "B8D0142281B323749C2CDFE3713C1E76455395AE76D4768C86DA5553EC7B0EA5",
+  "size": 37520980,
   "notes": [
-    "Rilis RX-78 Alpha Trade V2.4.0 (Dashboard RX-78).",
-    "TREND kini wajib konfirmasi pola candle sebelum entry: candlestick.detect_patterns pada TF entry (3 bar tertutup terakhir), pola searah, bobot efektif >= trend.candle_min_weight (default 1).",
-    "Default trend.candle_require_follow_through=true: pola wajib dikonfirmasi bar tertutup berikutnya (candlestick.follow_through). Tanpa itu sinyal TREND ditahan (Candle pattern belum ada / tanpa follow-through / lemah).",
-    "Field baru: trend.require_candle_pattern=true, trend.candle_min_weight=1, trend.candle_require_follow_through=true; UI 212 field / 13 grup. Nama pola tampil di plan (pola=...), log/Telegram, /settings, dan /filters.",
-    "Studi kasus USDJPYm 17 Des 02:00 UTC (StochRSI bullish cross, NF=5): H1 01:00 ada hammer BUY tetapi belum follow-through -> entry ditahan. Replay 4 entry TREND hari itu terblokir gate follow-through default.",
-    "Termasuk V2.3.1 (NF opp disp kembali ke aturan default) dan fitur V2.2.0/V2.1.x."
+    "Rilis RX-78 Alpha Trade V2.4.1 (Dashboard RX-78).",
+    "Veto cross-asset dinonaktifkan default (filters.cross_asset_veto=false): cross-asset jadi info saja, sinyal berlawanan arah tetap dieksekusi selama filter lain lolos.",
+    "filters.use_cross_asset=true tetap menghitung bias USD dari proxy USDJPYm D1 (close vs MA20 + slope MA20) dan komoditas XAUUSDm.",
+    "Info cross tampil di log eksekusi/signal, notifikasi Telegram entry/signal (Info Cross-Asset: CROSS lawan arah ...), dan /settings; label field UI diperjelas.",
+    "Veto CROSS tetap bisa diaktifkan kembali dengan filters.cross_asset_veto=true. Termasuk V2.4.0 (gate pola candle TREND) dan V2.3.1 (NF opp disp aturan default)."
   ]
 }
