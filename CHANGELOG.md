@@ -1,5 +1,12 @@
 # Changelog — RX-78 Alpha Trade
 
+## Changelog V2.5.2 (RX-78 Alpha Trade)
+
+- **Desain ulang gambar setup Telegram**: kanvas lebih ringkas 1280x960, komposisi header - banner pola candle - chart - legend - panel level/plan, font lebih besar dan candle lebih tebal agar jelas di layar HP.
+- **Banner `POLA`** di atas chart menampilkan nama pola, deskripsi singkat, dan pill konteks (`konfirmasi pola candle + follow-through` / `pola retest pasca-BOS + follow-through`) tanpa menyentuh area candle.
+- **Event & zona** menjadi legend kompak di footer, marker nomor tetap di luar candle, tag harga/level di gutter kanan, dan area chart bebas kotak teks.
+- Versi **2.5.2**.
+
 ## Changelog V2.5.1 (RX-78 Alpha Trade)
 
 - **Alasan konfirmasi pola candlestick di Telegram**: entry/signal/filled menyertakan blok `Alasan Konfirmasi` di bagian atas berisi nama pola candle, deskripsi singkat, dan konteks konfirmasi (`konfirmasi pola candle + follow-through` untuk TREND; `pola retest pasca-BOS + follow-through` untuk ICT pattern_confirm).

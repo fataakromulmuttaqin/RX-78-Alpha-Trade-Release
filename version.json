@@ -1,15 +1,14 @@
 {
-  "version": "2.5.1",
+  "version": "2.5.2",
   "released": "2026-12-18",
-  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.5.1/DashboardRX78.exe",
-  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.5.1",
-  "sha256": "494D2E3D75CA25DE5C547501B3A9E3B05B57DB4215881CF9A9734D65043379B7",
-  "size": 37535638,
+  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.5.2/DashboardRX78.exe",
+  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.5.2",
+  "sha256": "BA244F9B6DF7CB1C49B5C049713E94108F9772BC473B3645EA889C4AEEB72156",
+  "size": 37537371,
   "notes": [
-    "Rilis RX-78 Alpha Trade V2.5.1 (Dashboard RX-78).",
-    "Telegram entry/signal/filled menampilkan bagian Alasan Konfirmasi: nama pola candlestick, deskripsi singkat, dan konteks konfirmasi (TREND: pola candle + follow-through; ICT pattern_confirm: retest pasca-BOS + follow-through).",
-    "Gambar setup Telegram memiliki blok KONFIRMASI POLA & EVENT di footer; tag harga/level dipindah ke gutter kanan, event memakai marker nomor + legend, label zona/SMA20/session di legend sehingga candlestick tidak tertutup keterangan.",
-    "Item sinyal ICT membawa metadata pola (pattern, pattern_time, pattern_weight) agar pola tampil konsisten di teks, caption, snapshot, dan pesan pending filled.",
-    "Termasuk seluruh fitur V2.5.0 (audit bug fixes, floor SL/ATR, TF management) dan rilis sebelumnya."
+    "Rilis RX-78 Alpha Trade V2.5.2 (Dashboard RX-78).",
+    "Desain ulang snapshot setup Telegram: kanvas ringkas 1280x960, font lebih besar, candle lebih tebal, banner POLA di atas chart, legend event/zona kompak, panel level/plan rapi.",
+    "Keterangan pola candlestick + konteks konfirmasi tampil jelas tanpa menutupi candlestick; marker event bernomor di luar candle dan tag harga di gutter kanan.",
+    "Termasuk V2.5.1 (Alasan Konfirmasi pola di pesan Telegram) dan seluruh fitur V2.5.0."
   ]
 }
