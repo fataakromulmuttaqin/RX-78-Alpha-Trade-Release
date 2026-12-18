@@ -4,7 +4,7 @@
 
 [![Download](https://img.shields.io/badge/Download-DashboardRX78.exe-2ea44f?logo=github)](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)
 
-**Versi 2.5.2** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
+**Versi 2.6.0** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
 
 > Distribusi dalam bentuk **executable Windows**. Source code tidak disertakan.
 > Screenshot di bawah memakai **akun demo** dan data contoh, bukan akun pengguna.
@@ -42,9 +42,9 @@
 
 RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan engine **RX-78 AlphaTrend ICT**:
 
-### TREND multi-timeframe (D1–M15, prioritas TF besar)
-- Timeframe default `M15, M30, H1, H4, D1`; prioritas **D1 > H4 > H1 > M30 > M15**. M5 tetap boleh sebagai entry TF (M15→M5); `M5→M5` dihapus.
-- Pasangan HTF → entry: `D1→H4`, `H4→H1`, `H1→M15`, `M30→M15`, `M15→M5`.
+### TREND multi-timeframe (sumber M30–D1, entry min M15)
+- Timeframe sumber default `M30, H1, H4, D1`; prioritas **D1 > H4 > H1 > M30**. Entry TF minimum **M15**; M5 dihapus dari TREND.
+- Pasangan HTF → entry: `D1→H4`, `H4→H1`, `H1→M15`, `M30→M15`.
 - HTF: MA5/MA20, slope MA20, ADX/DI; LTF: MA, Bollinger Band, RSI 14, StochRSI.
 - Filter anti-telat (band + pullback MA20), confidence ≥ 4/5, NexFund + NexFund 428 per TF terpilih.
 - Manajemen mengikuti TF posisi: exit trend loss, exit momentum, trailing ATR dengan langkah minimum **1 pip** dan jeda **20 detik** (mencegah spam modify SL), break-even struktural, partial TP (lot 0.01 otomatis single leg; butuh lot ≥0.02 agar TP1 + runner terpecah), pyramiding.
@@ -57,6 +57,11 @@ RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan e
   - `pattern_confirm` menunggu pola candle + follow-through lalu entry market; pending limit di pair + TF sama dibatalkan lebih dulu agar tidak dobel posisi.
   - `limit` memasang pending order di level FVG/breaker (`TRADE_ACTION_PENDING`), lengkap expiry, daftar pending, cancel, dan fill detection.
   - Mode tunggal `pattern_confirm` atau `limit` tetap bisa dipilih di **Pengaturan RX-78**.
+
+### V2.6.0 - Minimum TF M15 untuk TREND & ICT
+- **ICT**: timeframe minimum **M15**; M5 dihapus dari daftar scan/prioritas/opsi UI (`ict.timeframes` default `M15, M30, H1, H4, D1`; prioritas `D1 > H4 > H1 > M30 > M15`).
+- **TREND**: entry TF minimum **M15**; sumber TF menjadi `M30, H1, H4, D1` dengan pasangan `D1→H4`, `H4→H1`, `H1→M15`, `M30→M15`. M5 dihapus dari TREND.
+- **ORB tetap M5** (tidak berubah). Config lama yang masih berisi M5/M15 pada TREND atau M5 pada ICT dinormalisasi otomatis.
 
 ### V2.5.2 - Desain ulang snapshot Telegram
 - Snapshot Telegram dibuat lebih ringkas dan tajam (1280x960, font lebih besar, candle lebih tebal): banner pola candle di atas chart, legend event/zona satu baris, panel level dan plan yang rapi.
@@ -167,7 +172,7 @@ Di **Pengaturan → Lisensi & aplikasi → Update aplikasi**:
 
 ## Release & Changelog
 
-- Versi terbaru: **2.5.2**
+- Versi terbaru: **2.6.0**
 - Download EXE: **[GitHub Releases](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)**
 - Changelog lengkap: **[CHANGELOG.md](CHANGELOG.md)** atau halaman **Releases**.
 - Setiap rilis menyertakan `DashboardRX78.exe` dan `version.json` sebagai asset release.
@@ -186,4 +191,4 @@ Di **Pengaturan → Lisensi & aplikasi → Update aplikasi**:
 
 ---
 
-**RX-78 Alpha Trade V2.5.2** · Free update · WhatsApp **+62 856-2712-193**
+**RX-78 Alpha Trade V2.6.0** · Free update · WhatsApp **+62 856-2712-193**

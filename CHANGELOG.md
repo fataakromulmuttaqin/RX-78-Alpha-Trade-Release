@@ -1,5 +1,12 @@
 # Changelog — RX-78 Alpha Trade
 
+## Changelog V2.6.0 (RX-78 Alpha Trade)
+
+- **ICT minimum timeframe M15**: M5 dihapus dari `ICT_TF_PRIORITY`, `ict.timeframes` default, opsi UI, dan normalisasi config. Prioritas ICT menjadi `D1 > H4 > H1 > M30 > M15`.
+- **TREND entry minimum M15**: `TREND_TF_ENTRY` menjadi `D1→H4`, `H4→H1`, `H1→M15`, `M30→M15`; sumber TF `M30, H1, H4, D1`; opsi `trend.timeframes` dan config live/example diperbarui. M5 dihapus dari TREND.
+- **ORB tetap M5**; engine tetap mengelola posisi/pending lama (fallback TF dari komentar) dan config lama dinormalisasi otomatis.
+- Versi **2.6.0**.
+
 ## Changelog V2.5.2 (RX-78 Alpha Trade)
 
 - **Desain ulang gambar setup Telegram**: kanvas lebih ringkas 1280x960, komposisi header - banner pola candle - chart - legend - panel level/plan, font lebih besar dan candle lebih tebal agar jelas di layar HP.

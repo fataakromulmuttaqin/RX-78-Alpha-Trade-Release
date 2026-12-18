@@ -1,14 +1,15 @@
 {
-  "version": "2.5.2",
+  "version": "2.6.0",
   "released": "2026-12-18",
-  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.5.2/DashboardRX78.exe",
-  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.5.2",
-  "sha256": "BA244F9B6DF7CB1C49B5C049713E94108F9772BC473B3645EA889C4AEEB72156",
-  "size": 37537371,
+  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.6.0/DashboardRX78.exe",
+  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.6.0",
+  "sha256": "4A03A8D1C26C26854D3A5F30F65076711E80ADA238EE351C3273496A05A6307D",
+  "size": 37537609,
   "notes": [
-    "Rilis RX-78 Alpha Trade V2.5.2 (Dashboard RX-78).",
-    "Desain ulang snapshot setup Telegram: kanvas ringkas 1280x960, font lebih besar, candle lebih tebal, banner POLA di atas chart, legend event/zona kompak, panel level/plan rapi.",
-    "Keterangan pola candlestick + konteks konfirmasi tampil jelas tanpa menutupi candlestick; marker event bernomor di luar candle dan tag harga di gutter kanan.",
-    "Termasuk V2.5.1 (Alasan Konfirmasi pola di pesan Telegram) dan seluruh fitur V2.5.0."
+    "Rilis RX-78 Alpha Trade V2.6.0 (Dashboard RX-78).",
+    "ICT minimum timeframe M15: M5 dihapus dari daftar scan, prioritas, opsi UI, dan normalisasi config; urutan menjadi D1 > H4 > H1 > M30 > M15.",
+    "TREND entry minimum M15: sumber TF menjadi M30, H1, H4, D1 dengan pasangan D1->H4, H4->H1, H1->M15, M30->M15; M5 dihapus dari TREND.",
+    "ORB tetap memakai M5. Config lama dengan M5/M15 TREND atau M5 ICT dinormalisasi otomatis; posisi/pending lama tetap dikelola.",
+    "Termasuk V2.5.2 (desain snapshot Telegram), V2.5.1 (Alasan Konfirmasi pola), dan seluruh perbaikan V2.5.0."
   ]
 }
