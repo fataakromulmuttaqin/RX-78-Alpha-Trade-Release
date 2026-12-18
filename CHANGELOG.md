@@ -1,5 +1,15 @@
 # Changelog — RX-78 Alpha Trade
 
+## Changelog V2.7.0 (RX-78 Alpha Trade)
+
+- **TP/SL swing per TF (M15/M30/H1/H4/D1)**: setup TREND & ICT memakai SL di balik swing low/high terakhir (lookback per TF) + buffer ATR kecil, dan TP di swing low/high berlawanan terdekat yang memberi RR ≥ 1.0R dengan cap per TF: M15 2.0R, M30 2.5R, H1 3.0R, H4 3.5R, D1 4.0R. Bila swing tidak cukup jauh, TP fallback ke 1.0R. Parameter `sl_lookback`, `sl_buffer_atr`, `min_sl_atr_mult`, `tp_lookback`, `tp_min_r`, `tp_max_r` diatur per TF di grup `swing_exit`.
+- **Trailing SL/TP lebih ketat**: trailing SL ATR kini berlaku untuk TREND, ICT, dan ORB. XAUUSDm memakai parameter lebih rapat (`xau_start_atr=0.5`, `xau_atr_mult=0.6`, `xau_cooldown_sec=8`, `xau_lock_start_r=0.5`, `xau_lock_r=0.25`) plus trailing TP (`xau_tp_trail=true`, `xau_tp_start_r=0.75`, `xau_tp_atr_mult=0.6`, maks 1× per bar TF posisi). TREND non-XAU tetap memakai `trend.trail_*`.
+- **XAUUSDm maksimal 0.01 lot**: `risk.max_lot_map={"XAUUSDm": 0.01}` diterapkan di `calc_lot` untuk semua modul; pair lain mengikuti `risk.fixed_lot` (live 0.02).
+- **Partial TP untuk ICT limit order**: pending limit dengan lot ≥0.02 dipecah menjadi near (T1) dan runner (RUN) pada entry & SL sama; `split_state.pending` mencatat pasangannya dan runner otomatis terdaftar di `split_state.runners` setelah kedua leg terisi sehingga SL runner pindah break-even setelah TP1. Pembatalan/expiry satu leg membersihkan grup pending.
+- **Statistik engine vs close manual dipisah**: close manual (magic 0) ditandai `close_by="manual"` dan masuk `stats.manual`; close engine/SL/TP broker masuk `stats.engine` dan `by_engine` (hanya engine). Dashboard menampilkan Net P&L total + split Engine/Manual, Win rate/PF/Trade engine-only, Hari ini dengan split Engine/Manual; Riwayat trade punya filter **Engine/Manual** + kolom CSV `jenis_close`; kalender P&L menampilkan split engine/manual.
+- **UI Pengaturan**: **240 field / 15 grup** (grup baru `swing_exit` 5 field dan `trailing` 20 field; JSON map `risk.max_lot_map` dan `swing_exit.per_tf`; peringatan konfigurasi untuk pair yang dibatasi `max_lot_map`).
+- Versi **2.7.0**.
+
 ## Changelog V2.6.0 (RX-78 Alpha Trade)
 
 - **ICT minimum timeframe M15**: M5 dihapus dari `ICT_TF_PRIORITY`, `ict.timeframes` default, opsi UI, dan normalisasi config. Prioritas ICT menjadi `D1 > H4 > H1 > M30 > M15`.

@@ -1,15 +1,17 @@
 {
-  "version": "2.6.0",
-  "released": "2026-12-18",
-  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.6.0/DashboardRX78.exe",
-  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.6.0",
-  "sha256": "4A03A8D1C26C26854D3A5F30F65076711E80ADA238EE351C3273496A05A6307D",
-  "size": 37537609,
+  "version": "2.7.0",
+  "released": "2026-12-19",
+  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.7.0/DashboardRX78.exe",
+  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.7.0",
+  "sha256": "3CE8A65D7251C3420AD0B072540AC61DDDBC1ABE3789C244B9AB2583D132ECF1",
+  "size": 37558131,
   "notes": [
-    "Rilis RX-78 Alpha Trade V2.6.0 (Dashboard RX-78).",
-    "ICT minimum timeframe M15: M5 dihapus dari daftar scan, prioritas, opsi UI, dan normalisasi config; urutan menjadi D1 > H4 > H1 > M30 > M15.",
-    "TREND entry minimum M15: sumber TF menjadi M30, H1, H4, D1 dengan pasangan D1->H4, H4->H1, H1->M15, M30->M15; M5 dihapus dari TREND.",
-    "ORB tetap memakai M5. Config lama dengan M5/M15 TREND atau M5 ICT dinormalisasi otomatis; posisi/pending lama tetap dikelola.",
-    "Termasuk V2.5.2 (desain snapshot Telegram), V2.5.1 (Alasan Konfirmasi pola), dan seluruh perbaikan V2.5.0."
+    "Rilis RX-78 Alpha Trade V2.7.0 (Dashboard RX-78).",
+    "TP/SL swing per timeframe (M15/M30/H1/H4/D1): SL di balik swing terakhir + buffer ATR kecil, TP di swing berlawanan terdekat dengan cap R per TF (M15 2R, M30 2.5R, H1 3R, H4 3.5R, D1 4R).",
+    "Trailing SL ATR berlaku untuk TREND, ICT, dan ORB; XAUUSDm memakai trailing SL/TP lebih ketat (mulai 0.5 ATR, jarak 0.6 ATR, TP trail mulai 0.75R).",
+    "XAUUSDm dibatasi maksimal 0.01 lot (risk.max_lot_map) sementara pair lain tetap mengikuti risk.fixed_lot (live 0.02).",
+    "Partial TP untuk ICT limit order: pending lot >= 0.02 dipecah menjadi near TP1 + runner; SL runner pindah break-even setelah TP1.",
+    "Statistik engine vs close manual dipisah: KPI engine-only, filter Engine/Manual di Riwayat trade, split di kalender P&L, dan kolom jenis_close di CSV.",
+    "UI Pengaturan menjadi 240 field / 15 grup (grup baru swing_exit dan trailing)."
   ]
 }
