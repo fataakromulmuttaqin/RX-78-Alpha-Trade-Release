@@ -22,7 +22,7 @@
 
 **Tidak perlu Python, pip, atau installer.** Cukup Windows 10/11 64-bit + MT5 + WebView2 (sudah bawaan Windows 10/11).
 
-**File:** `DashboardRX78.exe` · **37,558,131 bytes** · **SHA-256** `3CE8A65D7251C3420AD0B072540AC61DDDBC1ABE3789C244B9AB2583D132ECF1`
+**File:** `DashboardRX78.exe` · **37,557,852 bytes** · **SHA-256** `697BF1482D03603D8BA567E1078322D1DB3BFEB2989CD8346E610D6AA07668F2`
 
 ## Tampilan
 
@@ -63,7 +63,7 @@ RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan e
 - **Trailing SL/TP lebih ketat**: trailing SL ATR aktif untuk TREND, ICT, dan ORB. Khusus **XAUUSDm** memakai parameter lebih rapat (mulai 0.5 ATR, jarak 0.6 ATR, kunci profit 0.25R setelah 0.5R, cooldown 8 detik) plus **trailing TP** (mulai 0.75R, buffer 0.6×ATR, maks 1× per bar TF posisi).
 - **XAUUSDm maksimal 0.01 lot**: `risk.max_lot_map={"XAUUSDm": 0.01}` membatasi semua entry XAUUSDm di 0.01 lot; pair lain tetap mengikuti `fixed_lot` (live 0.02).
 - **Partial TP untuk ICT limit order**: pending limit lot 0.02 dipecah menjadi dua order sejajar (near TP1 + runner TP jauh); runner SL otomatis pindah break-even setelah TP1 kena; pembatalan/expiry satu leg membersihkan pasangannya.
-- **Statistik engine vs close manual dipisah**: close manual (magic 0, mis. tutup XAUUSDm dari MT5) masuk `manual`, sedangkan close engine/SL/TP broker masuk `engine`. KPI Win rate/PF/Trade dihitung engine-only, Net P&L & Hari ini menampilkan split Engine/Manual, Riwayat trade punya filter **Engine/Manual** + kolom CSV `jenis_close`, dan kalender P&L menampilkan split engine/manual.
+- **Statistik engine vs close manual dipisah**: close manual (magic 0, mis. tutup XAUUSDm dari MT5, atau tombol Tutup di Dashboard) masuk `manual`, sedangkan close engine/SL/TP broker masuk `engine`. KPI Win rate/PF/Trade dihitung engine-only, Net P&L & Hari ini menampilkan split Engine/Manual, Riwayat trade punya filter **Engine/Manual** + kolom CSV `jenis_close`, dan kalender P&L menampilkan split engine/manual.
 - **UI Pengaturan** menjadi **240 field / 15 grup** (grup baru `swing_exit` dan `trailing`; field JSON `risk.max_lot_map` dan `swing_exit.per_tf`).
 - Versi **2.7.0**.
 
