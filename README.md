@@ -1,20 +1,20 @@
 # RX-78 Alpha Trade
 
-**Aplikasi desktop Windows untuk MetaTrader 5 — engine RX-78 AlphaTrend ICT di dalam Dashboard RX-78 (neumorphism dark/light) dengan 240 setting / 15 grup, TP/SL swing per TF, trailing SL/TP ketat (XAUUSDm), TP dinamis & SL+ berbasis momentum, guardrails berlapis, notifikasi Telegram, dan auto-update.**
+**Aplikasi desktop Windows untuk MetaTrader 5 - engine RX-78 AlphaTrend ICT di dalam RX-78 Alpha Trade dengan tampilan baru Pro (plus Dark neumorphism & Light), 240 setting / 15 grup, TP/SL swing per TF, trailing SL/TP ketat (XAUUSDm), TP dinamis & SL+ berbasis momentum, guardrails berlapis, notifikasi Telegram, dan auto-update.**
 
-[![Download](https://img.shields.io/badge/Download-DashboardRX78.exe-2ea44f?logo=github)](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)
+[![Download](https://img.shields.io/badge/Download-RX78AlphaTrade.exe-2ea44f?logo=github)](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)
 
-**Versi 2.7.0** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
+**Versi 2.8.0** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
 
 > Distribusi dalam bentuk **executable Windows**. Source code tidak disertakan.
 > Screenshot di bawah memakai **akun demo** dan data contoh, bukan akun pengguna.
 
 ## Download & Jalankan
 
-1. Download **`DashboardRX78.exe`** dari halaman **[Releases](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)**.
+1. Download **`RX78AlphaTrade.exe`** dari halaman **[Releases](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)**.
 2. Letakkan di folder yang bisa ditulis (contoh: `D:\RX78-Alpha-Trade`), **bukan** `Program Files`.
 3. Pastikan **MetaTrader 5** sudah terpasang, login, dan **Algo Trading ON** (`Ctrl+E`).
-4. **Double-click `DashboardRX78.exe`**.
+4. **Double-click `RX78AlphaTrade.exe`**.
 5. Jika belum punya lisensi, window **Aktivasi Lisensi** muncul sebelum dashboard. Paste key `ATLIC1...` lalu klik **Aktifkan**. Lisensi Alpha Trade lama tetap berlaku.
 6. Pilih pair dari **daftar pair broker** di **Pengaturan → Pair aktif** (bukan ketik manual), lalu simpan.
 7. Engine selalu mulai dalam mode **STANDBY**. Klik switch **ARM** di header (dengan konfirmasi) untuk mengizinkan auto-trade.
@@ -22,13 +22,13 @@
 
 **Tidak perlu Python, pip, atau installer.** Cukup Windows 10/11 64-bit + MT5 + WebView2 (sudah bawaan Windows 10/11).
 
-**File:** `DashboardRX78.exe` · **37,557,852 bytes** · **SHA-256** `697BF1482D03603D8BA567E1078322D1DB3BFEB2989CD8346E610D6AA07668F2`
+**File:** `RX78AlphaTrade.exe` · **37,577,544 bytes** · **SHA-256** `AFE45E0C637B48D57CD65EDB100EA23C0DD63D22F1CE937DFE082B0362BC0511`
 
 ## Tampilan
 
-![Dashboard RX-78 — dark](docs/screens/dashboard_rx78.png)
+![RX-78 Alpha Trade — Pro](docs/screens/dashboard_rx78.png)
 
-![Dashboard RX-78 — light](docs/screens/dashboard_rx78_light.png)
+![RX-78 Alpha Trade — Light](docs/screens/dashboard_rx78_light.png)
 
 ![Pengaturan RX-78 — 240 field / 15 grup + Advanced JSON](docs/screens/settings_rx78.png)
 
@@ -57,6 +57,12 @@ RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan e
   - `pattern_confirm` menunggu pola candle + follow-through lalu entry market; pending limit di pair + TF sama dibatalkan lebih dulu agar tidak dobel posisi.
   - `limit` memasang pending order di level FVG/breaker (`TRADE_ACTION_PENDING`), lengkap expiry, daftar pending, cancel, dan fill detection.
   - Mode tunggal `pattern_confirm` atau `limit` tetap bisa dipilih di **Pengaturan RX-78**.
+
+### V2.8.0 - Rebrand RX-78 Alpha Trade, Tema Pro, Logo = Ikon, Riwayat Trade Tahan Gagal
+- **Nama & logo**: aplikasi menjadi **RX-78 Alpha Trade** (judul window, sidebar, lisensi, EXE `RX78AlphaTrade.exe`). Logo sidebar, halaman lisensi, dan favicon memakai ikon aplikasi yang sama (`rx78-logo.png` / `rx78.ico`), bukan logo garis lama.
+- **Tema Pro baru (lebih profesional)**: tampilan fintech datar navy-ink dengan border tipis, tipografi presisi, badge PRO, dan kartu KPI bersih. Pilih **Pro / Dark / Light** di Pengaturan atau tombol tema; Pro menjadi default baru (tema Dark neumorphism & Light tetap ada).
+- **Perbaikan riwayat trade kosong**: data close engine/manual disimpan sebagai cache per akun (`closes_cache.json`) sehingga bila MT5 history gagal/transien, riwayat tidak dikosongkan; UI juga mempertahankan riwayat terakhir yang valid, menambahkan tombol **Muat ulang**, dan mencatat error JS ke log.
+- Versi **2.8.0**.
 
 ### V2.7.0 - TP/SL Swing per TF, Trailing XAUUSDm, Partial TP ICT Limit, Statistik Engine vs Manual
 - **TP/SL swing per timeframe (M15/M30/H1/H4/D1)**: SL diletakkan di balik swing low/high terakhir + buffer ATR kecil; TP di swing berlawanan terdekat dengan minimal 1R dan cap R per TF (**M15 2.0R, M30 2.5R, H1 3.0R, H4 3.5R, D1 4.0R**). Bila tidak ada swing yang cukup jauh, TP fallback ke 1R. Semua parameter per TF dapat diatur di grup **TP/SL Swing per Timeframe**.
@@ -113,7 +119,7 @@ RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan e
 - **Guard 24 jam all-session** (`ict.session_mode=all`, `filters.session_filter=false`, `filters.avoid_rollover=false`) — label **24H ALL SESSION**.
 - **Transport MT5 Python native saja**: pending order, cancel, expiry, dan fill detection lewat paket `MetaTrader5`; MCP dinonaktifkan.
 
-## Fitur Dashboard RX-78
+## Fitur RX-78 Alpha Trade
 
 - **UI desktop native** (pywebview + WebView2, tanpa port HTTP) dengan **neumorphism dark & light**, responsif (minimum 760×520).
 - **Dashboard**: status strip (termasuk chip **TP/SL+** & **ORB/hari**), 6 KPI, kurva ekuitas (export PNG), kalender P&L, posisi terbuka + pending (menampilkan **skor momentum & profit R** per posisi), riwayat trade, kartu **TP Dinamis & SL+ (Momentum)** + statistik, scanner RX-78, margin & exposure, log aktivitas.
@@ -126,7 +132,7 @@ RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan e
 - **Pengaturan teknis**: Telegram (token/chat/enabled/test kirim), watchlist pair broker, MT5 Python reconnect, Demo Only, lisensi, tema dark/light, USD/IDR, tutup semua posisi.
 - **Kalkulator**: estimasi risiko posisi fixed lot 0.01.
 - **Telegram RX-78**: notifikasi HTML + snapshot PNG, command bot `/status`, `/analisa`, `/filters`, `/posisi`, `/momentum`, `/risk`, `/settings`, `/orb`, `/sinyal`, `/ping`, `/help`; menu bot didaftarkan dari satu daftar `TELEGRAM_COMMANDS`; poller mengabaikan timeout jaringan transient tanpa WARN.
-- **Auto-update EXE**: tombol **Cek update / Update sekarang** di Pengaturan + cek otomatis saat start; membaca `version.json` repo publik, unduh `DashboardRX78.exe`, verifikasi **SHA-256**, lalu restart otomatis via helper `.bat`.
+- **Auto-update EXE**: tombol **Cek update / Update sekarang** di Pengaturan + cek otomatis saat start; membaca `version.json` repo publik, unduh `RX78AlphaTrade.exe`, verifikasi **SHA-256**, lalu restart otomatis via helper `.bat`.
 - **Lisensi offline Ed25519**: terikat akun MT5, clock anti-cheat lokal, mendukung lisensi Alpha Trade lama.
 
 ## Telegram
@@ -155,7 +161,7 @@ Setup di **Pengaturan → Telegram RX-78**: isi bot token dan chat ID, aktifkan,
 
 **Pembelian via WhatsApp:** **[+62 856-2712-193](https://wa.me/628562712193)**
 
-- Satu lisensi untuk aplikasi RX-78 Alpha Trade (Dashboard RX-78).
+- Satu lisensi untuk aplikasi RX-78 Alpha Trade.
 - Lisensi offline Ed25519, terikat ke akun MT5 saat verifikasi.
 - UI menampilkan key tersensor + sisa masa aktif.
 - Lisensi expired / akun MT5 tidak cocok / jam PC dimundurkan → aplikasi terkunci.
@@ -165,7 +171,7 @@ Setup di **Pengaturan → Telegram RX-78**: isi bot token dan chat ID, aktifkan,
 Di **Pengaturan → Lisensi & aplikasi → Update aplikasi**:
 
 - Klik **Cek update** (juga dicek otomatis saat start). Jika versi rilis publik lebih baru, catatan rilis ditampilkan dan tombol **Update sekarang** muncul (hanya pada build EXE).
-- Aplikasi mengunduh `DashboardRX78.exe` baru, memverifikasi **SHA-256**, lalu helper `.bat` mengganti EXE dan restart otomatis. Posisi terbuka tetap dikelola broker.
+- Aplikasi mengunduh `RX78AlphaTrade.exe` baru, memverifikasi **SHA-256**, lalu helper `.bat` mengganti EXE dan restart otomatis. Posisi terbuka tetap dikelola broker.
 - Mode source (menjalankan `rx78_app.py`) tidak menimpa dirinya sendiri.
 
 ## Catatan Penting
@@ -181,10 +187,10 @@ Di **Pengaturan → Lisensi & aplikasi → Update aplikasi**:
 
 ## Release & Changelog
 
-- Versi terbaru: **2.7.0**
+- Versi terbaru: **2.8.0**
 - Download EXE: **[GitHub Releases](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)**
 - Changelog lengkap: **[CHANGELOG.md](CHANGELOG.md)** atau halaman **Releases**.
-- Setiap rilis menyertakan `DashboardRX78.exe` dan `version.json` sebagai asset release.
+- Setiap rilis menyertakan `RX78AlphaTrade.exe` dan `version.json` sebagai asset release.
 
 ## Troubleshooting
 
@@ -200,4 +206,4 @@ Di **Pengaturan → Lisensi & aplikasi → Update aplikasi**:
 
 ---
 
-**RX-78 Alpha Trade V2.7.0** · Free update · WhatsApp **+62 856-2712-193**
+**RX-78 Alpha Trade V2.8.0** · Free update · WhatsApp **+62 856-2712-193**

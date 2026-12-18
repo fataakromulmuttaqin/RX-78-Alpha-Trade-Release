@@ -1,17 +1,16 @@
 {
-  "version": "2.7.0",
+  "version": "2.8.0",
   "released": "2026-12-19",
-  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.7.0/DashboardRX78.exe",
-  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.7.0",
-  "sha256": "697BF1482D03603D8BA567E1078322D1DB3BFEB2989CD8346E610D6AA07668F2",
-  "size": 37557852,
+  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.8.0/RX78AlphaTrade.exe",
+  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.8.0",
+  "sha256": "AFE45E0C637B48D57CD65EDB100EA23C0DD63D22F1CE937DFE082B0362BC0511",
+  "size": 37577544,
   "notes": [
-    "Rilis RX-78 Alpha Trade V2.7.0 (Dashboard RX-78).",
-    "TP/SL swing per timeframe (M15/M30/H1/H4/D1): SL di balik swing terakhir + buffer ATR kecil, TP di swing berlawanan terdekat dengan cap R per TF (M15 2R, M30 2.5R, H1 3R, H4 3.5R, D1 4R).",
-    "Trailing SL ATR berlaku untuk TREND, ICT, dan ORB; XAUUSDm memakai trailing SL/TP lebih ketat (mulai 0.5 ATR, jarak 0.6 ATR, TP trail mulai 0.75R).",
-    "XAUUSDm dibatasi maksimal 0.01 lot (risk.max_lot_map) sementara pair lain tetap mengikuti risk.fixed_lot (live 0.02).",
-    "Partial TP untuk ICT limit order: pending lot >= 0.02 dipecah menjadi near TP1 + runner; SL runner pindah break-even setelah TP1.",
-    "Statistik engine vs close manual dipisah: KPI engine-only, filter Engine/Manual di Riwayat trade, split di kalender P&L, dan kolom jenis_close di CSV; close manual via MT5 maupun tombol Tutup Dashboard sama-sama masuk manual.",
-    "UI Pengaturan menjadi 240 field / 15 grup (grup baru swing_exit dan trailing)."
+    "Rilis RX-78 Alpha Trade V2.8.0.",
+    "Rebrand penuh: aplikasi, window, sidebar, lisensi, dan EXE menjadi RX-78 Alpha Trade (RX78AlphaTrade.exe).",
+    "Logo aplikasi (sidebar, lisensi, favicon) kini memakai ikon yang sama dengan ikon window/EXE.",
+    "Tema Pro baru yang lebih profesional (fintech flat navy) sebagai default; tema Dark neumorphism dan Light tetap tersedia.",
+    "Fix riwayat trade kosong: cache close per akun (closes_cache.json), fallback saat MT5 history gagal, tombol Muat ulang, dan penjaga snapshot kosong di UI.",
+    "Update dari v2.7.0 tetap otomatis: unduh RX78AlphaTrade.exe, verifikasi SHA-256, ganti EXE, restart."
   ]
 }

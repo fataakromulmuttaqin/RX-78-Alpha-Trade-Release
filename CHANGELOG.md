@@ -1,5 +1,13 @@
 # Changelog — RX-78 Alpha Trade
 
+## Changelog V2.8.0 (RX-78 Alpha Trade)
+
+- **Rebrand RX-78 Alpha Trade**: nama aplikasi/window/sidebar/lisensi menjadi RX-78 Alpha Trade; artifact build `RX78AlphaTrade.exe`; folder proyek `C:\Project Fata\RX-78 Alpha Trade`.
+- **Logo = ikon aplikasi**: sidebar, halaman aktivasi lisensi, dan favicon memakai `web/rx78-logo.png` (salinan `assets/rx78.png`), konsisten dengan ikon window/EXE `assets/rx78.ico`. Logo SVG garis lama dihapus.
+- **Tema Pro (versi lebih keren & profesional)**: skin fintech flat navy-ink di `web/pro.css` dengan border tipis, gradient halus, badge PRO, KPI rapi, tabel/riwayat modern, dan dukungan penuh halaman Pengaturan/Kalender/Scanner. Pilihan tema **Pro / Dark / Light**; Pro menjadi default baru.
+- **Fix riwayat trade kosong**: `_collect_closes` tahan error per-deal dan memakai cache disk per akun `data/closes_cache.json` saat `history_deals_get` gagal/`None`; snapshot kosong transient tidak menimpa riwayat di UI; tombol **Muat ulang** di Riwayat trade; cache-busting aset (`?v=280`); error JS dikirim ke `data/logs/rx78_ui.log` via `ui_log`.
+- Versi **2.8.0**.
+
 ## Changelog V2.7.0 (RX-78 Alpha Trade)
 
 - **TP/SL swing per TF (M15/M30/H1/H4/D1)**: setup TREND & ICT memakai SL di balik swing low/high terakhir (lookback per TF) + buffer ATR kecil, dan TP di swing low/high berlawanan terdekat yang memberi RR ≥ 1.0R dengan cap per TF: M15 2.0R, M30 2.5R, H1 3.0R, H4 3.5R, D1 4.0R. Bila swing tidak cukup jauh, TP fallback ke 1.0R. Parameter `sl_lookback`, `sl_buffer_atr`, `min_sl_atr_mult`, `tp_lookback`, `tp_min_r`, `tp_max_r` diatur per TF di grup `swing_exit`.
