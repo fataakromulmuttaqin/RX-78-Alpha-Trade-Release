@@ -4,7 +4,7 @@
 
 [![Download](https://img.shields.io/badge/Download-DashboardRX78.exe-2ea44f?logo=github)](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)
 
-**Versi 2.5.0** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
+**Versi 2.5.1** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
 
 > Distribusi dalam bentuk **executable Windows**. Source code tidak disertakan.
 > Screenshot di bawah memakai **akun demo** dan data contoh, bukan akun pengguna.
@@ -57,6 +57,10 @@ RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan e
   - `pattern_confirm` menunggu pola candle + follow-through lalu entry market; pending limit di pair + TF sama dibatalkan lebih dulu agar tidak dobel posisi.
   - `limit` memasang pending order di level FVG/breaker (`TRADE_ACTION_PENDING`), lengkap expiry, daftar pending, cancel, dan fill detection.
   - Mode tunggal `pattern_confirm` atau `limit` tetap bisa dipilih di **Pengaturan RX-78**.
+
+### V2.5.1 - Keterangan pola candlestick
+- Pesan Telegram entry/signal/filled kini menampilkan bagian **Alasan Konfirmasi** berisi nama pola candlestick, penjelasan singkat, dan konteks konfirmasi (TREND: pola candle + follow-through; ICT pattern_confirm: retest pasca-BOS + follow-through).
+- Gambar setup Telegram kini memuat blok **KONFIRMASI POLA & EVENT** di footer. Label harga/level dipindah ke gutter kanan, event memakai penanda nomor + legend di footer, dan label zona dipindah ke legend sehingga tidak menutupi candlestick.
 
 ### Perbaikan audit V2.5.0
 - **Guard data MT5**: bar rusak/campur simbol ditolak (`DATA CORRUPT`) sebelum dipakai engine; stop di sisi salah atau terlalu lebar ditolak, bukan di-clamp paksa.
@@ -159,7 +163,7 @@ Di **Pengaturan → Lisensi & aplikasi → Update aplikasi**:
 
 ## Release & Changelog
 
-- Versi terbaru: **2.5.0**
+- Versi terbaru: **2.5.1**
 - Download EXE: **[GitHub Releases](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)**
 - Changelog lengkap: **[CHANGELOG.md](CHANGELOG.md)** atau halaman **Releases**.
 - Setiap rilis menyertakan `DashboardRX78.exe` dan `version.json` sebagai asset release.
@@ -178,4 +182,4 @@ Di **Pengaturan → Lisensi & aplikasi → Update aplikasi**:
 
 ---
 
-**RX-78 Alpha Trade V2.5.0** · Free update · WhatsApp **+62 856-2712-193**
+**RX-78 Alpha Trade V2.5.1** · Free update · WhatsApp **+62 856-2712-193**

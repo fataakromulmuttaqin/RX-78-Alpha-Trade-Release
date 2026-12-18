@@ -1,5 +1,12 @@
 # Changelog — RX-78 Alpha Trade
 
+## Changelog V2.5.1 (RX-78 Alpha Trade)
+
+- **Alasan konfirmasi pola candlestick di Telegram**: entry/signal/filled menyertakan blok `Alasan Konfirmasi` di bagian atas berisi nama pola candle, deskripsi singkat, dan konteks konfirmasi (`konfirmasi pola candle + follow-through` untuk TREND; `pola retest pasca-BOS + follow-through` untuk ICT pattern_confirm).
+- **Gambar setup Telegram lebih jelas dan tidak menutupi candlestick**: blok `KONFIRMASI POLA & EVENT` ditambahkan di footer gambar; tag harga/level dipindah ke gutter kanan, event memakai marker nomor + legend di footer, label zona/SMA20/session dipindah ke legend, dan area candle bebas dari kotak teks.
+- Item sinyal ICT membawa metadata pola (`pattern`, `pattern_time`, `pattern_weight`) sehingga pola tampil konsisten di teks, caption, snapshot, dan pesan pending filled.
+- Versi **2.5.1**.
+
 ## Changelog V2.5.0 (RX-78 Alpha Trade)
 
 - **Audit bug menyeluruh (kritis, tinggi, sedang, ringan) + perbaikan risiko poin 1 & 4**:
