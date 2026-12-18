@@ -1,15 +1,15 @@
 {
-  "version": "2.4.1",
-  "released": "2026-12-17",
-  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.4.1/DashboardRX78.exe",
-  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.4.1",
-  "sha256": "B8D0142281B323749C2CDFE3713C1E76455395AE76D4768C86DA5553EC7B0EA5",
-  "size": 37520980,
+  "version": "2.5.0",
+  "released": "2026-12-18",
+  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.5.0/DashboardRX78.exe",
+  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.5.0",
+  "sha256": "4442418FD697B909E9F9D50464808A12905A11E17E9B6CB943C268379E265B26",
+  "size": 37533017,
   "notes": [
-    "Rilis RX-78 Alpha Trade V2.4.1 (Dashboard RX-78).",
-    "Veto cross-asset dinonaktifkan default (filters.cross_asset_veto=false): cross-asset jadi info saja, sinyal berlawanan arah tetap dieksekusi selama filter lain lolos.",
-    "filters.use_cross_asset=true tetap menghitung bias USD dari proxy USDJPYm D1 (close vs MA20 + slope MA20) dan komoditas XAUUSDm.",
-    "Info cross tampil di log eksekusi/signal, notifikasi Telegram entry/signal (Info Cross-Asset: CROSS lawan arah ...), dan /settings; label field UI diperjelas.",
-    "Veto CROSS tetap bisa diaktifkan kembali dengan filters.cross_asset_veto=true. Termasuk V2.4.0 (gate pola candle TREND) dan V2.3.1 (NF opp disp aturan default)."
+    "Rilis RX-78 Alpha Trade V2.5.0 (Dashboard RX-78).",
+    "Audit bug kritis/tinggi/sedang/ringan: guard data bar MT5 (tolak bar rusak/campur simbol), stop sisi salah/terlalu lebar ditolak, expiry pending per TF, dedupe ICT 1 setup lintas mode, pattern_confirm retest pasca-BOS + follow-through, gate candle TREND tidak deadlock, Heikin Ashi & divergensi diperbaiki.",
+    "Perbaikan risiko: floor SL spread <= 20% SL dan SL >= 0.40x ATR (field baru ict.max_spread_pct_sl, ict.min_sl_atr_mult), NF opp disp/BE-NF mengikuti TF posisi, partial TP lot 0.01 single-leg, TP momentum maks 1x per bar.",
+    "TREND tanpa M5->M5; manajemen mengikuti TF entry. Rotasi log harian, refresh spec simbol, cache berita disatukan, dashboard_interval_sec aktif.",
+    "UI Pengaturan RX-78 menjadi 214 field / 13 grup. Termasuk seluruh fitur V2.4.1 (cross-asset info-only) dan V2.4.0 (gate pola candle TREND)."
   ]
 }

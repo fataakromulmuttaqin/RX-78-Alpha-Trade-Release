@@ -1,10 +1,10 @@
 # RX-78 Alpha Trade
 
-**Aplikasi desktop Windows untuk MetaTrader 5 — engine RX-78 AlphaTrend ICT di dalam Dashboard RX-78 (neumorphism dark/light) dengan 212 setting / 13 grup, TP dinamis & SL+ berbasis momentum, guardrails berlapis, notifikasi Telegram, dan auto-update.**
+**Aplikasi desktop Windows untuk MetaTrader 5 — engine RX-78 AlphaTrend ICT di dalam Dashboard RX-78 (neumorphism dark/light) dengan 214 setting / 13 grup, TP dinamis & SL+ berbasis momentum, guardrails berlapis, notifikasi Telegram, dan auto-update.**
 
 [![Download](https://img.shields.io/badge/Download-DashboardRX78.exe-2ea44f?logo=github)](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)
 
-**Versi 2.4.1** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
+**Versi 2.5.0** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
 
 > Distribusi dalam bentuk **executable Windows**. Source code tidak disertakan.
 > Screenshot di bawah memakai **akun demo** dan data contoh, bukan akun pengguna.
@@ -30,7 +30,7 @@
 
 ![Dashboard RX-78 — light](docs/screens/dashboard_rx78_light.png)
 
-![Pengaturan RX-78 — 212 field / 13 grup + Advanced JSON](docs/screens/settings_rx78.png)
+![Pengaturan RX-78 — 214 field / 13 grup + Advanced JSON](docs/screens/settings_rx78.png)
 
 ![Scanner & Sinyal — status TREND, ICT, ORB, kuota entry per pair](docs/screens/scanner_rx78.png)
 
@@ -42,9 +42,9 @@
 
 RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan engine **RX-78 AlphaTrend ICT**:
 
-### TREND multi-timeframe (D1–M5, prioritas TF besar)
-- Timeframe default `M5, M15, M30, H1, H4, D1`; prioritas **D1 > H4 > H1 > M30 > M15 > M5**.
-- Pasangan HTF → entry: `D1→H4`, `H4→H1`, `H1→M15`, `M30→M15`, `M15→M5`, `M5→M5`.
+### TREND multi-timeframe (D1–M15, prioritas TF besar)
+- Timeframe default `M15, M30, H1, H4, D1`; prioritas **D1 > H4 > H1 > M30 > M15**. M5 tetap boleh sebagai entry TF (M15→M5); `M5→M5` dihapus.
+- Pasangan HTF → entry: `D1→H4`, `H4→H1`, `H1→M15`, `M30→M15`, `M15→M5`.
 - HTF: MA5/MA20, slope MA20, ADX/DI; LTF: MA, Bollinger Band, RSI 14, StochRSI.
 - Filter anti-telat (band + pullback MA20), confidence ≥ 4/5, NexFund + NexFund 428 per TF terpilih.
 - Manajemen mengikuti TF posisi: exit trend loss, exit momentum, trailing ATR dengan langkah minimum **1 pip** dan jeda **20 detik** (mencegah spam modify SL), break-even struktural, partial TP (lot 0.01 otomatis single leg; butuh lot ≥0.02 agar TP1 + runner terpecah), pyramiding.
@@ -58,6 +58,12 @@ RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan e
   - `limit` memasang pending order di level FVG/breaker (`TRADE_ACTION_PENDING`), lengkap expiry, daftar pending, cancel, dan fill detection.
   - Mode tunggal `pattern_confirm` atau `limit` tetap bisa dipilih di **Pengaturan RX-78**.
 
+### Perbaikan audit V2.5.0
+- **Guard data MT5**: bar rusak/campur simbol ditolak (`DATA CORRUPT`) sebelum dipakai engine; stop di sisi salah atau terlalu lebar ditolak, bukan di-clamp paksa.
+- **ICT & TREND**: dedupe 1 setup ICT lintas mode (`pattern_confirm` vs `limit`), pola `pattern_confirm` wajib retest pasca-BOS + follow-through, expiry pending mengikuti TF, gate candle TREND tidak deadlock, `M5→M5` dihapus.
+- **Risiko & manajemen**: floor SL `spread <= 20% SL` dan `SL >= 0.40×ATR` (`ict.max_spread_pct_sl`, `ict.min_sl_atr_mult`), `NF opp disp`/`BE-NF` memakai TF posisi, partial TP lot 0.01 tidak dipromosikan ke target jauh, `open_risk_money` menghitung SL+ benar.
+- **Indikator & operasional**: perbaikan Heikin Ashi, batas umur divergensi RSI/MACD, rotasi log harian, refresh spec simbol, path cache berita disatukan, `dashboard_interval_sec` aktif, UI **214 field / 13 grup**.
+
 ### ORB sesi (default ON — hanya LONDON & NEWYORK)
 - Range awal sesi 30 menit di M5, breakout close, filter volume **`min_volume_x=1.5`**, SL mid-range, TP `target_r=2.0`, partial TP `orb_near_r=1.0`, flat otomatis di akhir sesi.
 - Aktif hanya sesi **LONDON (08–16 UTC)** dan **NEWYORK (13–21 UTC)**; sesi ASIA OFF.
@@ -68,7 +74,7 @@ RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan e
 - Setelah posisi profit minimal **1R** dan skor momentum melemah ≥ **2** (StochRSI cross berlawanan +2/+1 ekstrem, DI flip +2, ADX menurun/RSI balik arah/harga lawan MA20/rejection Bollinger +1):
   - **TP dinamis** digeser mendekati harga saat ini, hanya satu arah (tidak pernah dijauhkan), buffer **2 pip** atau mode **ATR × 0.5** (`buffer_mode="pips"|"atr"`), tetap menghormati spread×1.5 & min stop/freeze broker.
   - **SL+** memindahkan SL ke area profit untuk mengunci **50% profit floating** (mis. profit 1.2R → SL+ di +0.6R), hanya bergerak ke arah profit.
-- Minimal pergeseran `min_move_pips=1.0` mencegah modify berulang.
+- Minimal pergeseran `min_move_pips=1.0` mencegah modify berulang; pengetatan TP maksimal 1× per bar tertutup per ticket (tanpa kejar pullback intra-bar).
 - Setiap aksi dilaporkan di **Log aktivitas** dan **Telegram** dengan keterangan **“MOMENTUM MELEMAH (skor X: alasan...)”** (maks. 1 laporan Telegram / 3 menit / ticket).
 - **Jurnal & statistik** (`data/momentum_exit_journal.json`): jumlah trade kena exit, total penyesuaian, avg profit R saat trigger, avg exit R, winrate closed, TP hit / SL+ hit — tampil di **kartu Dashboard TP Dinamis & SL+ (Momentum)**, chip status header, skor momentum per posisi, dan command Telegram **`/momentum`**.
 - Posisi lama yang dibuka sebelum fitur ini tetap ikut; risiko awal disimpan saat entry (`data/pos_risk_state.json`) atau fallback ATR, ticket closed di-prune otomatis.
@@ -90,7 +96,7 @@ RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan e
 - **UI desktop native** (pywebview + WebView2, tanpa port HTTP) dengan **neumorphism dark & light**, responsif (minimum 760×520).
 - **Dashboard**: status strip (termasuk chip **TP/SL+** & **ORB/hari**), 6 KPI, kurva ekuitas (export PNG), kalender P&L, posisi terbuka + pending (menampilkan **skor momentum & profit R** per posisi), riwayat trade, kartu **TP Dinamis & SL+ (Momentum)** + statistik, scanner RX-78, margin & exposure, log aktivitas.
 - **Halaman lengkap**: Dashboard, Riwayat trade (filter periode/pair + CSV), Kalender P&L, Log aktivitas, Scanner & Sinyal, **Pengaturan RX-78**, Pengaturan, Kalkulator.
-- **Semua setting dari UI**: **212 field / 13 grup** dibuat dinamis dari schema — Umum/Watchlist, History, Risk, Filters, TREND, ORB, ICT, NexFund, NexFund428, Partial TP, Pyramiding, **TP Dinamis & SL+ (Momentum)**, Telegram.
+- **Semua setting dari UI**: **214 field / 13 grup** dibuat dinamis dari schema — Umum/Watchlist, History, Risk, Filters, TREND, ORB, ICT, NexFund, NexFund428, Partial TP, Pyramiding, **TP Dinamis & SL+ (Momentum)**, Telegram.
   - **Peringatan konfigurasi otomatis** di Pengaturan RX-78 (partial TP dengan lot 0.01, kuota modul melebihi total, rentang `sl_lock_fraction`, buffer ATR/pips, filter ORB longgar, dll).
   - **Simpan & Terapkan Semua** (live apply tanpa restart, tulis atomik `config.json`), **Muat ulang**, **Reset default** (pair, path MT5, kredensial Telegram dipertahankan).
   - **Advanced JSON** untuk edit seluruh `config.json`; token Telegram disensor saat tampil dan tidak menimpa token lama bila dikosongkan.
@@ -153,7 +159,7 @@ Di **Pengaturan → Lisensi & aplikasi → Update aplikasi**:
 
 ## Release & Changelog
 
-- Versi terbaru: **2.4.1**
+- Versi terbaru: **2.5.0**
 - Download EXE: **[GitHub Releases](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)**
 - Changelog lengkap: **[CHANGELOG.md](CHANGELOG.md)** atau halaman **Releases**.
 - Setiap rilis menyertakan `DashboardRX78.exe` dan `version.json` sebagai asset release.
@@ -172,4 +178,4 @@ Di **Pengaturan → Lisensi & aplikasi → Update aplikasi**:
 
 ---
 
-**RX-78 Alpha Trade V2.4.1** · Free update · WhatsApp **+62 856-2712-193**
+**RX-78 Alpha Trade V2.5.0** · Free update · WhatsApp **+62 856-2712-193**

@@ -1,5 +1,18 @@
 # Changelog — RX-78 Alpha Trade
 
+## Changelog V2.5.0 (RX-78 Alpha Trade)
+
+- **Audit bug menyeluruh (kritis, tinggi, sedang, ringan) + perbaikan risiko poin 1 & 4**:
+  - **Kritis - integritas data MT5**: `validate_bars` di `engine.get_bars` menolak bar rusak/campur simbol (NaN, high<low, lonjakan/range ekstrem, deviasi dari tick live) dan menulis warning `DATA CORRUPT` (maks 1×/10 menit per pair+TF). Eksekusi TREND/ICT/ORB menolak stop di sisi salah atau terlalu lebar (FX >5%, metal >25%) alih-alih clamp paksa. Cache history MT5 yang rusak (EURUSDm, NZDJPYm) dibersihkan dan diunduh ulang.
+  - **Tinggi - ICT**: dedupe `state_ict` di level `base_key` (tanpa mode) mencegah 1 setup dieksekusi dobel market+limit; `pattern_confirm` hanya menerima pola setelah `decision_time` (retest pasca-BOS), memilih pola yang sudah follow-through lebih dulu; pembatalan pending dilakukan setelah order market sukses; expiry pending disimpan per order sesuai TF (fallback dari komentar order).
+  - **Tinggi - TREND**: gate `candle_require_follow_through` tidak lagi deadlock 1 bar; timing bar sebelumnya (`timingPrev`, StochRSI `k3/d3`) + follow-through bar terakhir diterima; `TREND_TF_ENTRY`/`TREND_TF_PRIORITY` tanpa `M5→M5`; `di_period` kini dibaca untuk +DI/−DI (`adx_period` untuk ADX).
+  - **Tinggi - indikator**: `heikin_ashi_strength` lower-wick diperbaiki (`min(ha_o,ha_c)-ha_l`).
+  - **Sedang**: `NF opp disp` dan `BE-NF` memakai TF posisi (bukan M5 hardcoded); `open_risk_money` menghitung SL+ = 0 dan fallback risiko awal saat SL kosong; TP momentum maks 1× per bar tertutup per ticket; divergensi RSI/MACD dibatasi umur swing (default 20 bar) dan memilih sinyal terbaru; single-leg partial TP (lot 0.01) tidak dipromosikan ke `trend_far_r`/Fib.
+  - **Ringan**: `manage_pending_fills` selalu menyimpan state; rotasi log harian; `symbol_info` runtime di-refresh; `bw2` memakai `bb_mid[-2]`; `news_cache.json` disatukan di folder data; `dashboard_interval_sec` dipakai untuk polling UI/snapshot; offset `avoid_rollover` independen dari `session_filter`.
+  - **Risiko poin 1 - floor SL**: setup/eksekusi ditolak bila `spread > ict.max_spread_pct_sl × SL` (default 0.20) atau `SL < ict.min_sl_atr_mult × ATR` TF entry (default 0.40). Dua field baru (`ict.max_spread_pct_sl`, `ict.min_sl_atr_mult`) → UI Pengaturan **214 field / 13 grup**.
+  - **Risiko poin 4 - TF management**: TREND tidak lagi memakai `M5→M5`; manajemen posisi (NF opp disp, BE-NF, momentum) mengikuti TF entry posisi.
+- Versi **2.5.0**.
+
 ## Changelog V2.4.1 (RX-78 Alpha Trade)
 
 - **Veto cross-asset dinonaktifkan default** (`filters.cross_asset_veto=false`) — cross-asset sekarang **info saja**: `filters.use_cross_asset=true` tetap menghitung bias USD dari proxy `USDJPYm` D1 (close vs MA20 + slope MA20) dan komoditas `XAUUSDm`, tetapi sinyal yang berlawanan arah **tetap dieksekusi** selama filter lain lolos.
