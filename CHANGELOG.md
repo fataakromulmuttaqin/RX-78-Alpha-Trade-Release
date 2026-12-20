@@ -1,5 +1,18 @@
 # Changelog — RX-78 Alpha Trade
 
+## Changelog V2.13.0 (Alpha Moon)
+
+- **Rebrand Alpha Moon**: nama aplikasi/window/sidebar/halaman lisensi/pesan lisensi/sapaan Telegram menjadi **Alpha Moon**; nama teknis `RX78AlphaTrade.exe`, file `rx78_*`, dan repo updater dipertahankan agar build & auto-update tetap berjalan.
+- **Dua engine dalam satu aplikasi**: config `trade_engine` = `alpha_moon` (default) atau `rx78`; selector engine di header (**Alpha Moon | RX-78**) menentukan engine yang dieksekusi saat **ARMED**. Ganti engine hanya saat **STANDBY** dan tidak ada posisi/pending milik salah satu engine. Perubahan magic/base ditolak saat masih ada posisi/pending dengan magic lama.
+- **Engine Alpha Moon** (`alpha_moon_engine.py`, `alpha_moon_models.py`, `alpha_moon_config.py`): port `AlphaMoon.mq5` v1.20 baris-per-baris - 9 modul Moon (NOV/APE/ZEN/PUL/ECL/ORB/HAL/TIT/COM), pending stop level swing M5 + fractal k=2, offset k per modul, sticky reissue, level rearm, TTL + cut-off Jumat 18:00 UTC, filter AI 2x ONNX (bobot di-embed, inferensi pure numpy, threshold 0.40, strict Eclipse +0.08, filter Orbit opsional), SL 20 pip / TP 150 pip (APE 140) + target extension, MoonLock tuned per modul (ORB 0.50/50; HAL/TIT/COM 1.25/40; lain 1.00/50) atau legacy profile + Spike Shield, partial TP 35/50/65 pip, lot scaling, adaptive sizing, module overrides, liquidity pool, spread guard, weekend shield (mode 0/1/2 + reopen delay), jam trading, news NFP/CPI/FOMC + Forex Factory, normal daily loss limit, prop-firm guard, komentar order, learning log CSV, dan persistensi state (`data/alpha_moon_state.json`).
+- **Semua 168 input EA + `symbols`** masuk UI sebagai 4 grup baru: `alpha_moon` (49), `alpha_moon_lab` (77), `alpha_moon_news` (21), `alpha_moon_guard` (22) -> total **449 field / 22 grup**; filter engine (Semua/Alpha Moon/RX-78) + pencarian.
+- **UI Alpha Moon**: kartu status engine (AI, sizing, MoonLock, lab, guard, eksekusi) + tombol **Entry Pause**; tabel 9 modul di Dashboard & Scanner; 9 kartu modul dengan toggle di Pengaturan Strategi; status strip & sidebar mengikuti engine aktif; konfirmasi ARM dinamis.
+- **STANDBY = analisa saja** untuk Alpha Moon: level/AI dievaluasi untuk tampilan, order baru tidak dikirim, posisi berjalan tetap dikelola (MoonLock/partial TP/SL).
+- **Riwayat & statistik per engine**: cache/history difilter berdasarkan magic engine aktif; riwayat RX-78 tidak lagi muncul di mode Alpha Moon (dan sebaliknya).
+- **Telegram**: command bot menjawab konteks Alpha Moon (`/status /posisi /settings /ping /help`); command RX-78 tetap.
+- **Test**: `test_alpha_moon.py` (22 test dengan FakeMT5 + waktu dipatch + uji model vs ONNX + audit persistensi + filter riwayat + guard magic), `test_desktop.py` diperbarui ke 449 field / 22 grup + integrasi dual engine; `test_strategy.py` & `test_lic.py` lulus; UI diuji via Playwright.
+- Versi **2.13.0**.
+
 ## Changelog V2.8.0 (RX-78 Alpha Trade)
 
 - **Rebrand RX-78 Alpha Trade**: nama aplikasi/window/sidebar/lisensi menjadi RX-78 Alpha Trade; artifact build `RX78AlphaTrade.exe`; folder proyek `C:\Project Fata\RX-78 Alpha Trade`.

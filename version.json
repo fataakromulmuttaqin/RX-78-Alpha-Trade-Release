@@ -1,16 +1,16 @@
 {
-  "version": "2.8.0",
-  "released": "2026-12-19",
-  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.8.0/RX78AlphaTrade.exe",
-  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.8.0",
-  "sha256": "AFE45E0C637B48D57CD65EDB100EA23C0DD63D22F1CE937DFE082B0362BC0511",
-  "size": 37577544,
+  "version": "2.13.0",
+  "released": "2026-12-21",
+  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.13.0/RX78AlphaTrade.exe",
+  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.13.0",
+  "sha256": "D96045780BBEA41A368DB916E0F557B414F234A458E6DFCD7F6254BB9DD0A3E0",
+  "size": 38109883,
   "notes": [
-    "Rilis RX-78 Alpha Trade V2.8.0.",
-    "Rebrand penuh: aplikasi, window, sidebar, lisensi, dan EXE menjadi RX-78 Alpha Trade (RX78AlphaTrade.exe).",
-    "Logo aplikasi (sidebar, lisensi, favicon) kini memakai ikon yang sama dengan ikon window/EXE.",
-    "Tema Pro baru yang lebih profesional (fintech flat navy) sebagai default; tema Dark neumorphism dan Light tetap tersedia.",
-    "Fix riwayat trade kosong: cache close per akun (closes_cache.json), fallback saat MT5 history gagal, tombol Muat ulang, dan penjaga snapshot kosong di UI.",
-    "Update dari v2.7.0 tetap otomatis: unduh RX78AlphaTrade.exe, verifikasi SHA-256, ganti EXE, restart."
+    "Rilis Alpha Moon V2.13.0 (rebrand dari RX-78 Alpha Trade; nama teknis EXE/file tetap agar auto-update berjalan).",
+    "Dua engine dalam satu aplikasi: pilih engine di header (Alpha Moon / RX-78) untuk menentukan engine yang dieksekusi saat ARMED. Ganti engine hanya saat STANDBY dan tidak ada posisi/pending.",
+    "Engine baru Alpha Moon (port AlphaMoon.mq5 v1.20): 9 modul Moon (NOV/APE/ZEN/PUL/ECL/ORB/HAL/TIT/COM), pending stop level swing M5 + fractal, sticky/rearm, filter AI 2x ONNX (pure numpy), MoonLock tuned/legacy + Spike Shield, partial TP, lot scaling, adaptive sizing, liquidity pool, spread guard, weekend shield, jam trading, news NFP/CPI/FOMC + Forex Factory, daily loss & prop-firm guard, learning log.",
+    "Semua 168 input EA Alpha Moon + symbols masuk UI: total 449 field / 22 grup, filter engine (Semua/Alpha Moon/RX-78), kartu 9 modul + toggle, kartu status Alpha Moon + Entry Pause, scanner & statistik/riwayat mengikuti engine aktif.",
+    "Riwayat/statistik tidak tercampur antar engine; perubahan magic/base ditolak saat masih ada posisi/pending magic lama; command bot Telegram menjawab sesuai engine aktif.",
+    "Engine RX-78 AlphaTrend ICT (TREND/ICT/ORB/CRT 5AM/LIC) tetap lengkap. Tema Pro/Dark/Light, lisensi, watchlist, dan auto-update tetap berjalan."
   ]
 }
