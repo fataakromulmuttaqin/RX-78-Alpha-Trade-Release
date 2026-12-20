@@ -4,7 +4,7 @@
 
 [![Download](https://img.shields.io/badge/Download-RX78AlphaTrade.exe-2ea44f?logo=github)](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)
 
-**Versi 2.13.1** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
+**Versi 2.13.2** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
 
 > Distribusi dalam bentuk **executable Windows**. Source code tidak disertakan.
 > Screenshot di bawah memakai **akun demo** dan data contoh, bukan akun pengguna.
@@ -22,7 +22,7 @@
 
 **Tidak perlu Python, pip, atau installer.** Cukup Windows 10/11 64-bit + MT5 + WebView2 (sudah bawaan Windows 10/11).
 
-**File:** `RX78AlphaTrade.exe` · **38,111,680 bytes** · **SHA-256** `C34244ED8414ACC119B1FDAD63F39B15C6F1011F50BFD109F147E51A2E11E8C7`
+**File:** `RX78AlphaTrade.exe` · **38,115,806 bytes** · **SHA-256** `3C585DC5BE2EC0C21974AD58AC1799F1088CFA2CE9A1873EF0F34A6307E5AE43`
 
 ## Tampilan
 
@@ -66,6 +66,12 @@ RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan e
   - `pattern_confirm` menunggu pola candle + follow-through lalu entry market; pending limit di pair + TF sama dibatalkan lebih dulu agar tidak dobel posisi.
   - `limit` memasang pending order di level FVG/breaker (`TRADE_ACTION_PENDING`), lengkap expiry, daftar pending, cancel, dan fill detection.
   - Mode tunggal `pattern_confirm` atau `limit` tetap bisa dipilih di **Pengaturan RX-78**.
+
+### V2.13.2 - Status Algo Trading Live + Diagnostik Terminal
+- **Fix status Algo OFF palsu**: status Algo Trading sebelumnya di-cache dari `terminal_info()` saat connect, sehingga Ctrl+E yang dinyalakan setelah aplikasi terbuka baru terbaca setelah restart/Reconnect. Sekarang dibaca live tiap snapshot/siklus dan `trading_allowed()` memakai status live.
+- **Banner & log spesifik**: membedakan tombol Algo Trading (Ctrl+E / Allow algorithmic trading) vs opsi **“Disable automated trading via the API”** (Ctrl+O → Expert Advisors).
+- **Diagnostik terminal** di Pengaturan → MT5 & Watchlist: path terminal, build, data path, chip ALGO ON / ALGO OFF / API TRADING OFF.
+- Versi **2.13.2**.
 
 ### V2.13.1 - Fix Switch Modul Add-on Alpha Moon (ORB/HAL/TIT/COM)
 - **Fix bug UI**: switch ORB/HAL/TIT/COM di kartu modul Alpha Moon (Pengaturan Strategi) tidak berpindah saat diklik karena gate Quick Setup non-Advanced mematikan add-on. Toggle add-on kini otomatis pindah ke **Advanced (7)**, menyalakan flag `moon_add_on_a..d`, dan mempertahankan state efektif modul lain; toggle modul inti tetap langsung bekerja.
@@ -209,7 +215,7 @@ Di **Pengaturan → Lisensi & aplikasi → Update aplikasi**:
 
 ## Release & Changelog
 
-- Versi terbaru: **2.13.1**
+- Versi terbaru: **2.13.2**
 - Download EXE: **[GitHub Releases](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)**
 - Changelog lengkap: **[CHANGELOG.md](CHANGELOG.md)** atau halaman **Releases**.
 - Setiap rilis menyertakan `RX78AlphaTrade.exe` dan `version.json` sebagai asset release.
@@ -228,4 +234,4 @@ Di **Pengaturan → Lisensi & aplikasi → Update aplikasi**:
 
 ---
 
-**Alpha Moon V2.13.1** · Free update · WhatsApp **+62 856-2712-193**
+**Alpha Moon V2.13.2** · Free update · WhatsApp **+62 856-2712-193**

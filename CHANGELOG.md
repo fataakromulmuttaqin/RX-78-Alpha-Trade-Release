@@ -1,5 +1,13 @@
 # Changelog — RX-78 Alpha Trade
 
+## Changelog V2.13.2 (Alpha Moon)
+
+- **Fix status Algo Trading MT5 live**: sebelumnya `RX78DesktopState._build_snapshot` dan `RX78Engine.trading_allowed()` memakai `eng.terminal` yang di-cache saat `connect()`. Akibatnya bila pengguna menyalakan tombol Algo Trading (Ctrl+E) setelah aplikasi terbuka, status tetap "Algo OFF" sampai aplikasi di-close & dibuka ulang atau Reconnect. Sekarang `terminal_algo_status()` membaca `mt5.terminal_info()` live (trade_allowed & tradeapi_disabled) setiap snapshot/siklus (<=4 detik) dan `refresh_ui_snapshot()` menyegarkan cache terminal.
+- **Banner ARMED & log membedakan penyebab**: `trade_not_allowed` (Ctrl+E / Allow algorithmic trading OFF) vs `tradeapi_disabled` (opsi "Disable automated trading via the API" di Ctrl+O -> Expert Advisors tercentang). Snapshot punya blok `algo` (`allowed`, `reason`, `trade_allowed`, `tradeapi_disabled`, `terminal_path`, `data_path`, `build`).
+- **Diagnostik terminal di UI**: baris "Terminal terhubung" di Pengaturan -> MT5 & Watchlist menampilkan path terminal, build, data path, dan chip ALGO ON / ALGO OFF / API TRADING OFF; tooltip pill MT5 di header menampilkan path & build. Membantu mendeteksi aplikasi terhubung ke instalasi/instance MT5 berbeda dari yang di-Ctrl+E.
+- **Test**: `test_alpha_moon.py` +1 test (`test_algo_status_refresh_and_reason`) menjadi 23 test; UI Playwright test banner/chip/diagnostik; `test_desktop.py`, `test_lic.py`, `test_strategy.py` lulus.
+- Versi **2.13.2**.
+
 ## Changelog V2.13.1 (Alpha Moon)
 
 - **Fix UI toggle modul add-on Alpha Moon**: switch ORB (Moon Orbit), HAL (Moon Halo), TIT (Moon Titan), COM (Moon Comet) di kartu modul menu Pengaturan Strategi sebelumnya tidak berpindah saat diklik. Penyebab: pada Quick Setup non-Advanced (default SET1 = 5 modul inti), gate EA selalu mematikan add-on sehingga penulisan field switch tidak mengubah status efektif modul.

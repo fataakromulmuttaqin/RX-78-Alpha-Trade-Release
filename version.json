@@ -1,15 +1,15 @@
 {
-  "version": "2.13.1",
+  "version": "2.13.2",
   "released": "2026-12-21",
-  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.13.1/RX78AlphaTrade.exe",
-  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.13.1",
-  "sha256": "C34244ED8414ACC119B1FDAD63F39B15C6F1011F50BFD109F147E51A2E11E8C7",
-  "size": 38111680,
+  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.13.2/RX78AlphaTrade.exe",
+  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.13.2",
+  "sha256": "3C585DC5BE2EC0C21974AD58AC1799F1088CFA2CE9A1873EF0F34A6307E5AE43",
+  "size": 38115806,
   "notes": [
-    "Rilis Alpha Moon V2.13.1: perbaikan bug switch modul add-on Alpha Moon (ORB/HAL/TIT/COM) di kartu modul menu Pengaturan Strategi.",
-    "Penyebab: pada Quick Setup non-Advanced (default SET1 = 5 modul inti) gate EA selalu mematikan add-on sehingga posisi switch tidak berubah. Sekarang toggle add-on otomatis memindahkan Quick Setup ke Advanced (7), menyalakan flag moon_add_on_a..d, dan menyelaraskan switch add-on dengan state efektif + perubahan yang diklik (modul lain tidak ikut berubah).",
-    "Kartu add-on OFF menampilkan petunjuk 'klik switch untuk aktifkan (Quick Setup otomatis ke ADV)'; toast mengonfirmasi perpindahan ke ADV; toggle modul inti (NOV/APE/ZEN/PUL/ECL) tetap langsung bekerja.",
-    "Termasuk seluruh isi v2.13.0: rebrand Alpha Moon, dua engine (Alpha Moon default + RX-78) dengan selector di header, 449 field / 22 grup, kartu status/scanner/modul & riwayat per engine, command bot Telegram adaptif.",
-    "Auto-update dari v2.13.0 atau versi lama: unduh RX78AlphaTrade.exe, verifikasi SHA-256, restart."
+    "Rilis Alpha Moon V2.13.2: status Algo Trading MT5 sekarang dibaca LIVE setiap snapshot/siklus (tidak lagi cache dari saat connect).",
+    "Perbaikan bug: sebelumnya bila Ctrl+E (Algo Trading) dinyalakan setelah aplikasi terbuka, aplikasi tetap membaca 'Algo OFF' sampai aplikasi ditutup & dibuka ulang atau Reconnect. Sekarang status berubah otomatis dalam beberapa detik tanpa restart; trading_allowed() juga memakai status live.",
+    "Banner ARMED dan log kini membedakan penyebab: (a) tombol Algo Trading Ctrl+E / izin Allow algorithmic trading belum aktif, atau (b) opsi 'Disable automated trading via the API' di Ctrl+O -> Expert Advisors masih tercentang.",
+    "Diagnostik terminal baru di Pengaturan -> MT5 & Watchlist: path terminal, build, data path, dan chip ALGO ON / ALGO OFF / API TRADING OFF; tooltip pill MT5 di header juga menampilkan path & build. Membantu memastikan aplikasi terhubung ke terminal MT5 yang sama dengan yang di-Ctrl+E (bukan instalasi/instance lain).",
+    "Termasuk seluruh isi v2.13.1 (fix toggle switch modul add-on Alpha Moon) dan v2.13.0 (rebrand Alpha Moon, 2 engine, 449 field / 22 grup)."
   ]
 }
