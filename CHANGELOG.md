@@ -1,5 +1,13 @@
 # Changelog — RX-78 Alpha Trade
 
+## Changelog V2.13.1 (Alpha Moon)
+
+- **Fix UI toggle modul add-on Alpha Moon**: switch ORB (Moon Orbit), HAL (Moon Halo), TIT (Moon Titan), COM (Moon Comet) di kartu modul menu Pengaturan Strategi sebelumnya tidak berpindah saat diklik. Penyebab: pada Quick Setup non-Advanced (default SET1 = 5 modul inti), gate EA selalu mematikan add-on sehingga penulisan field switch tidak mengubah status efektif modul.
+- **Perilaku baru**: toggle add-on saat Quick Setup bukan Advanced otomatis memindahkan `alpha_moon.quick_setup` ke **Advanced (7)**, menyalakan `moon_add_on_a..d`, dan menyelaraskan `moon_orbit_entries`/`moon_halo_entries`/`moon_titan_entries`/`moon_comet_entries` dengan state efektif saat ini + perubahan yang diklik (modul lain tidak ikut berubah). Di Advanced, menyalakan add-on juga menyalakan flag `moon_add_on_*` bila OFF. Toggle modul inti (NOV/APE/ZEN/PUL/ECL) tetap langsung bekerja.
+- Kartu add-on OFF menampilkan petunjuk "Add-on OFF — klik switch untuk aktifkan (Quick Setup otomatis ke ADV)"; toast memberi tahu saat Quick Setup berpindah ke ADV; hint `alpha_moon.quick_setup` diperbarui.
+- Diverifikasi dengan test UI Playwright (toggle ORB -> ADV, HAL, ORB off, edge flag add-on OFF, modul inti) + test Python (`test_alpha_moon.py` 22 test, `test_desktop.py`, `test_lic.py`, `test_strategy.py`).
+- Versi **2.13.1**.
+
 ## Changelog V2.13.0 (Alpha Moon)
 
 - **Rebrand Alpha Moon**: nama aplikasi/window/sidebar/halaman lisensi/pesan lisensi/sapaan Telegram menjadi **Alpha Moon**; nama teknis `RX78AlphaTrade.exe`, file `rx78_*`, dan repo updater dipertahankan agar build & auto-update tetap berjalan.
