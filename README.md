@@ -1,10 +1,10 @@
 # Alpha Moon
 
-**Aplikasi desktop Windows untuk MetaTrader 5 dengan dua engine strategi dalam satu aplikasi: Alpha Moon (baru, default) dan RX-78 AlphaTrend ICT.** Engine **Alpha Moon** adalah port `AlphaMoon.mq5` v1.20: 9 modul Moon (NOV/APE/ZEN/PUL/ECL/ORB/HAL/TIT/COM), pending stop level swing M5 + fractal, filter AI 2x ONNX (pure numpy), MoonLock tuned/legacy + Spike Shield, partial TP, lot scaling, adaptive sizing, liquidity pool, spread guard, weekend shield, news NFP/CPI/FOMC + Forex Factory, serta daily & prop-firm guard. Semua 168 input EA + symbols tersedia di UI: **449 field / 22 grup**. Tampilan Pro (plus Dark neumorphism & Light), notifikasi Telegram, dan auto-update tetap berjalan.
+**Aplikasi desktop Windows untuk MetaTrader 5 dengan dua engine strategi: Alpha Moon (9 strategi Tactical: Monarch, Blitz, Equinox, Surge, Umbra, Gravity, Aura, Colossus, Meteor) dan RX-78 AlphaTrend ICT, berjalan bersamaan dalam mode Dual (default).** Dilengkapi AI ONNX 2x, MoonLock, partial TP, rekap harian Telegram, share card PNG, notifikasi Telegram channel + chat pribadi, dan auto-update. Semua setting tersedia di UI: **453 field / 22 grup**.
 
 [![Download](https://img.shields.io/badge/Download-RX78AlphaTrade.exe-2ea44f?logo=github)](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)
 
-**Versi 2.13.2** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
+**Versi 2.16.10** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
 
 > Distribusi dalam bentuk **executable Windows**. Source code tidak disertakan.
 > Screenshot di bawah memakai **akun demo** dan data contoh, bukan akun pengguna.
@@ -22,7 +22,7 @@
 
 **Tidak perlu Python, pip, atau installer.** Cukup Windows 10/11 64-bit + MT5 + WebView2 (sudah bawaan Windows 10/11).
 
-**File:** `RX78AlphaTrade.exe` · **38,115,806 bytes** · **SHA-256** `3C585DC5BE2EC0C21974AD58AC1799F1088CFA2CE9A1873EF0F34A6307E5AE43`
+**File:** `RX78AlphaTrade.exe` · **38,188,465 bytes** · **SHA-256** `AE358E717B2ABD746000326BED560A47FABB6C7BC8551AF48E6A24D87B8CBDC2`
 
 ## Tampilan
 
@@ -30,7 +30,7 @@
 
 ![RX-78 Alpha Trade — Light](docs/screens/dashboard_rx78_light.png)
 
-![Pengaturan Strategi — 449 field / 22 grup (Alpha Moon + RX-78) + Advanced JSON](docs/screens/settings_rx78.png)
+![Pengaturan Strategi — 453 field / 22 grup (Alpha Moon + RX-78) + Advanced JSON](docs/screens/settings_rx78.png)
 
 ![Scanner & Sinyal — status TREND, ICT, ORB, kuota entry per pair](docs/screens/scanner_rx78.png)
 
@@ -41,11 +41,21 @@
 ## Alpha Moon - Dua Engine dalam Satu Aplikasi
 
 - **Nama aplikasi**: Alpha Moon (rebrand user-facing; nama teknis file/EXE `RX78AlphaTrade.exe` dan repo updater dipertahankan agar build & auto-update tidak rusak).
-- **Dua engine**: konfigurasi `trade_engine` = `alpha_moon` (default) atau `rx78`. Selector engine di header (**Alpha Moon | RX-78**) memilih engine yang dieksekusi saat **ARMED**; engine aktif tampil di sidebar, status strip, dashboard, kartu modul, scanner, dan balasan Telegram.
+- **Dua engine**: konfigurasi `trade_engine` = `both` (Dual, default), `alpha_moon`, atau `rx78`. Selector engine di header (**Alpha Moon | RX-78 | Dual**) memilih engine yang dieksekusi saat **ARMED**; engine aktif tampil di sidebar, status strip, dashboard, kartu modul, scanner, dan balasan Telegram.
 - **Aturan ganti engine**: hanya saat **STANDBY**; ditolak bila masih ada posisi/pending milik salah satu engine. Perubahan magic/base juga ditolak saat masih ada posisi/pending dengan magic lama.
-- **Engine Alpha Moon**: 9 modul Moon dengan tabel empirical 2025, sticky reissue, level rearm, TTL + cut-off Jumat 18:00 UTC, MoonLock tuned per modul (ORB 0.50/50; HAL/TIT/COM 1.25/40; lain 1.00/50) atau legacy profile + Spike Shield, partial TP 35/50/65 pip, lot scaling, adaptive sizing, module overrides, liquidity pool, spread guard, weekend shield mode 0/1/2, jam trading, news NFP/CPI/FOMC + Forex Factory, normal daily loss limit, prop-firm guard, komentar detail, learning log CSV, dan persistensi state.
+- **Engine Alpha Moon**: 9 strategi Tactical (Monarch, Blitz, Equinox, Surge, Umbra, Gravity, Aura, Colossus, Meteor) dengan tabel empirical 2025, sticky reissue, level rearm, TTL + cut-off Jumat 18:00 UTC, MoonLock tuned per modul (ORB 0.50/50; HAL/TIT/COM 1.25/40; lain 1.00/50) atau legacy profile + Spike Shield, partial TP 35/50/65 pip, lot scaling, adaptive sizing, module overrides, liquidity pool, spread guard, weekend shield mode 0/1/2, jam trading, news NFP/CPI/FOMC + Forex Factory, normal daily loss limit, prop-firm guard, komentar detail, learning log CSV, dan persistensi state.
 - **STANDBY = analisa saja**: level/AI Alpha Moon tetap dievaluasi untuk tampilan tetapi order baru tidak dikirim; posisi berjalan tetap dikelola (MoonLock/partial TP/SL). Tombol **Entry Pause** ala panel EA tersedia di kartu Alpha Moon.
 - **UI Alpha Moon**: kartu status engine (AI, sizing, MoonLock, lab, guard, eksekusi), tabel 9 modul di Dashboard & halaman Scanner, kartu modul 9 toggle di Pengaturan Strategi, filter engine (Semua / Alpha Moon / RX-78), dan riwayat/statistik yang terpisah per engine aktif.
+
+### V2.16.10 - Fitur Terbaru (Rilis Publik)
+
+- **Mode Dual (default)**: Alpha Moon + RX-78 berjalan bersamaan dengan magic terpisah; selector engine di header (**Alpha Moon / RX-78 / Dual**), semua setting kedua engine diterapkan live.
+- **Rekap harian Telegram otomatis** (default 23:59 WIB, bisa diubah) + command `/rekap`: total PnL, winrate, breakdown **RX-78 vs Alpha Moon** per strategi/modul, posisi & pending per engine, sinyal diabaikan/expired. Dikirim ke channel + chat pribadi.
+- **Share card PNG** untuk Kurva Ekuitas & Kalender P&L: tombol PNG membuka preview 1080x1080 dengan **Simpan sebagai...**, **Simpan cepat**, **Salin gambar**, **Buka folder**, dan bagikan ke WhatsApp/Telegram/X.
+- **Visual BEFORE -> AFTER** hasil sinyal RX-78 saat close profit/loss atau pending expired/dibatalkan, memakai timeframe yang sama dengan setup.
+- **Nama strategi Alpha Moon (Tactical)**: `NOV` Monarch, `APE` Blitz, `ZEN` Equinox, `PUL` Surge, `ECL` Umbra, `ORB` Gravity, `HAL` Aura, `TIT` Colossus, `COM` Meteor (kode & config tetap kompatibel dengan riwayat lama).
+- **Fix penting**: order pending Alpha Moon (expiration epoch int), trade Alpha Moon magic lama `33300`-an ikut statistik/kalender/kurva ekuitas, `ict.max_pending=10`, rekap jurnal tahan restart, 9 modul aktif di XAUUSDm.
+- **Telegram**: `telegram.channel_id` terpisah dari chat bot pribadi + `telegram.broadcast_both` untuk kirim ke channel dan chat pribadi sekaligus.
 
 ## Modul Strategi RX-78
 
@@ -82,7 +92,7 @@ RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan e
 - **Rebrand Alpha Moon**: judul window, sidebar, halaman lisensi, pesan lisensi, dan sapaan Telegram menjadi **Alpha Moon**; nama teknis EXE/file/repo tetap.
 - **Engine Alpha Moon** (default): port `AlphaMoon.mq5` v1.20 lengkap (9 modul Moon, AI 2x ONNX pure numpy, MoonLock, lab features, news, guard).
 - **Dua engine + selector di header**: switch hanya saat STANDBY tanpa posisi/pending; pengaturan kedua engine tersimpan di `config.json`.
-- **Setting Alpha Moon**: 168 input EA + `symbols` = 169 field baru di 4 grup (`alpha_moon`, `alpha_moon_lab`, `alpha_moon_news`, `alpha_moon_guard`) -> total **449 field / 22 grup** dengan filter engine.
+- **Setting Alpha Moon**: 168 input EA + `symbols` = 169 field baru di 4 grup (`alpha_moon`, `alpha_moon_lab`, `alpha_moon_news`, `alpha_moon_guard`) -> total **453 field / 22 grup** dengan filter engine.
 - **Kartu status/scanner/modul Alpha Moon**, Entry Pause, riwayat & statistik per engine, command Telegram sesuai engine aktif, guard perubahan magic/base.
 - Versi **2.13.0**.
 
@@ -152,14 +162,14 @@ RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan e
 - **UI desktop native** (pywebview + WebView2, tanpa port HTTP) dengan **neumorphism dark & light**, responsif (minimum 760×520).
 - **Dashboard**: status strip (termasuk chip **TP/SL+** & **ORB/hari**), 6 KPI, kurva ekuitas (export PNG), kalender P&L, posisi terbuka + pending (menampilkan **skor momentum & profit R** per posisi), riwayat trade, kartu **TP Dinamis & SL+ (Momentum)** + statistik, scanner RX-78, margin & exposure, log aktivitas.
 - **Halaman lengkap**: Dashboard (kartu Momentum RX-78 atau kartu **Alpha Moon Engine**), Riwayat trade (filter periode/pair/penutup + CSV), Kalender P&L, Log aktivitas, Scanner & Sinyal (RX-78 atau 9 modul Alpha Moon), **Pengaturan Strategi**, Pengaturan, Kalkulator.
-- **Semua setting dari UI**: **449 field / 22 grup** dibuat dinamis dari schema - Umum/Watchlist (termasuk `trade_engine`), History, Risk, Filters, TREND, ORB, ICT, LIC, CRT 5AM, Opposing FVG, NexFund, NexFund428, Partial TP, TP/SL Swing per Timeframe, Trailing SL/TP, Pyramiding, TP Dinamis & SL+ (Momentum), Telegram, **Alpha Moon - Setup/Modul/Risiko/MoonLock**, **Alpha Moon Lab**, **Alpha Moon - Filter Berita**, **Alpha Moon - Daily Limit & Prop Firm Guard**.
+- **Semua setting dari UI**: **453 field / 22 grup** dibuat dinamis dari schema - Umum/Watchlist (termasuk `trade_engine`), History, Risk, Filters, TREND, ORB, ICT, LIC, CRT 5AM, Opposing FVG, NexFund, NexFund428, Partial TP, TP/SL Swing per Timeframe, Trailing SL/TP, Pyramiding, TP Dinamis & SL+ (Momentum), Telegram, **Alpha Moon - Setup/Modul/Risiko/MoonLock**, **Alpha Moon Lab**, **Alpha Moon - Filter Berita**, **Alpha Moon - Daily Limit & Prop Firm Guard**.
   - **Peringatan konfigurasi otomatis** di Pengaturan RX-78 (partial TP dengan lot 0.01, kuota modul melebihi total, rentang `sl_lock_fraction`, buffer ATR/pips, filter ORB longgar, dll).
   - **Simpan & Terapkan Semua** (live apply tanpa restart, tulis atomik `config.json`), **Muat ulang**, **Reset default** (pair, path MT5, kredensial Telegram dipertahankan).
   - **Advanced JSON** untuk edit seluruh `config.json`; token Telegram disensor saat tampil dan tidak menimpa token lama bila dikosongkan.
   - Kartu modul 5 toggle RX-78 (TREND/ICT/ORB/CRT/LIC) atau 9 toggle Alpha Moon (NOV/APE/ZEN/PUL/ECL/ORB/HAL/TIT/COM) sesuai engine aktif.
 - **Pengaturan teknis**: Telegram (token/chat/enabled/test kirim), watchlist pair broker, MT5 Python reconnect, Demo Only, lisensi, tema dark/light, USD/IDR, tutup semua posisi.
 - **Kalkulator**: estimasi risiko posisi fixed lot 0.01.
-- **Telegram**: notifikasi HTML + snapshot PNG dan command bot `/status`, `/analisa`, `/filters`, `/posisi`, `/momentum`, `/risk`, `/settings`, `/orb`, `/sinyal`, `/ping`, `/help` untuk RX-78; saat engine Alpha Moon aktif command `/status`, `/posisi`, `/settings`, `/ping`, `/help` menjawab konteks Alpha Moon.
+- **Telegram**: notifikasi HTML + snapshot PNG dan command bot `/status`, `/analisa`, `/filters`, `/posisi`, `/momentum`, `/risk`, `/settings`, `/orb`, `/sinyal`, `/rekap`, `/ping`, `/help` untuk RX-78; saat engine Alpha Moon aktif command `/status`, `/posisi`, `/settings`, `/rekap`, `/ping`, `/help` menjawab konteks Alpha Moon.
 - **Auto-update EXE**: tombol **Cek update / Update sekarang** di Pengaturan + cek otomatis saat start; membaca `version.json` repo publik, unduh `RX78AlphaTrade.exe`, verifikasi **SHA-256**, lalu restart otomatis via helper `.bat`.
 - **Lisensi offline Ed25519**: terikat akun MT5, clock anti-cheat lokal, mendukung lisensi Alpha Trade lama.
 
@@ -168,7 +178,7 @@ RX-78 Alpha Trade menggantikan engine Alpha Trade / HFT lama sepenuhnya dengan e
 Setup di **Pengaturan → Telegram RX-78**: isi bot token dan chat ID, aktifkan, lalu **Tes kirim** dan **Simpan Telegram**.
 
 ```text
-/status  /analisa  /filters  /posisi  /momentum  /risk  /settings  /orb  /sinyal  /ping  /help
+/status  /analisa  /filters  /posisi  /momentum  /risk  /settings  /orb  /sinyal  /rekap  /ping  /help
 ```
 
 - **`/momentum`** — status TP dinamis & SL+, skor momentum tiap posisi + alasan, statistik trigger/exit R/winrate/TP-SL+ hit.
@@ -215,7 +225,7 @@ Di **Pengaturan → Lisensi & aplikasi → Update aplikasi**:
 
 ## Release & Changelog
 
-- Versi terbaru: **2.13.2**
+- Versi terbaru: **2.16.10**
 - Download EXE: **[GitHub Releases](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)**
 - Changelog lengkap: **[CHANGELOG.md](CHANGELOG.md)** atau halaman **Releases**.
 - Setiap rilis menyertakan `RX78AlphaTrade.exe` dan `version.json` sebagai asset release.
@@ -234,4 +244,4 @@ Di **Pengaturan → Lisensi & aplikasi → Update aplikasi**:
 
 ---
 
-**Alpha Moon V2.13.2** · Free update · WhatsApp **+62 856-2712-193**
+**Alpha Moon V2.16.10** · Free update · WhatsApp **+62 856-2712-193**

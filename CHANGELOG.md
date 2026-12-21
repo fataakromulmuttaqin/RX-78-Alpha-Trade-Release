@@ -1,4 +1,14 @@
-# Changelog — RX-78 Alpha Trade
+# Changelog ? Alpha Moon (RX-78 Alpha Trade)
+
+## Changelog V2.16.10 (Alpha Moon) ? 22 Des 2026
+
+- **Rename nama tampilan 9 strategi Alpha Moon (tema Tactical)**: `NOV` Moon Nova -> **Monarch**, `APE` Moon Apex -> **Blitz**, `ZEN` Moon Zenith -> **Equinox**, `PUL` Moon Pulse -> **Surge**, `ECL` Moon Eclipse -> **Umbra**, `ORB` Moon Orbit -> **Gravity**, `HAL` Moon Halo -> **Aura**, `TIT` Moon Titan -> **Colossus**, `COM` Moon Comet -> **Meteor**. Kode internal, key config `moon_*`, dan magic tetap; nama lama MoonDog disimpan sebagai alias untuk klasifikasi riwayat trade lama.
+- **Rekap harian Telegram** (`telegram.daily_recap_enabled` / `daily_recap_time`, default 23:59 WIB) + command `/rekap`: total PnL/winrate/trade, floating/balance/equity, breakdown RX-78 vs Alpha Moon per strategi, posisi & pending per engine, serta sinyal diabaikan/expired. Dikirim ke channel + chat pribadi mengikuti `telegram.broadcast_both`.
+- **Share card PNG kembali tersedia** untuk Kurva Ekuitas dan Kalender P&L (tombol di kartu ekuitas, kartu kalender dashboard, dan halaman kalender): preview 1080x1080, Simpan sebagai..., Simpan cepat (`data/exports`), Salin gambar, Buka folder, dan bagikan ke WhatsApp/Telegram/X.
+- **Fix statistik vs MT5**: trade Alpha Moon dengan magic base lama `33300`-an (6 trade, +$5.60) kini ikut terhitung di riwayat, statistik, kalender P&L, kurva ekuitas, dan rekap harian lewat `previous_moon_trade_identity_base=33300` + klasifikasi modul dari komentar. Total dashboard cocok dengan profit MT5.
+- **Kualitas & stabilitas**: order pending Alpha Moon memakai `expiration` epoch int (fix retcode 0), rekap/rekonsiliasi jurnal sinyal untuk leg yang close saat restart, chart AFTER sebelum/sesudah memakai TF yang sama dengan setup (maks 300 bar), `ict.max_pending=10`, mode Dual default (Alpha Moon + RX-78 berjalan bersamaan), 9 modul Alpha Moon aktif di XAUUSDm.
+- **Telegram & UI**: field `telegram.channel_id` terpisah dari chat bot pribadi, `telegram.broadcast_both` (channel + private), notifikasi entry/close/manage berlabel `ENGINE` + `STRATEGI`, visual BEFORE -> AFTER saat sinyal close/expired, pengaturan Telegram dengan switch rekap harian & jam WIB, schema **453 field / 22 grup**.
+- **Termasuk perubahan sejak v2.13.2**: v2.14.0 (mode Dual), v2.14.1 (label engine+strategi), v2.15.0 (channel_id), v2.15.1 (broadcast_both), v2.16.0 (visual before->after), v2.16.1 (ict.max_pending 10), v2.16.2 (fix close LIC + 9 modul aktif), v2.16.3 (rekonsiliasi jurnal), v2.16.4-2.16.5 (chart AFTER TF sama), v2.16.6 (Alpha Moon expiration int), v2.16.7 (rekap harian), v2.16.8 (magic legacy 33300), v2.16.9 (share card PNG).
 
 ## Changelog V2.13.2 (Alpha Moon)
 

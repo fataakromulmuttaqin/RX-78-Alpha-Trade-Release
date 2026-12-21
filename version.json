@@ -1,15 +1,15 @@
 {
-  "version": "2.13.2",
-  "released": "2026-12-21",
-  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.13.2/RX78AlphaTrade.exe",
-  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.13.2",
-  "sha256": "3C585DC5BE2EC0C21974AD58AC1799F1088CFA2CE9A1873EF0F34A6307E5AE43",
-  "size": 38115806,
+  "version": "2.16.10",
+  "released": "2026-12-22",
+  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.16.10/RX78AlphaTrade.exe",
+  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.16.10",
+  "sha256": "AE358E717B2ABD746000326BED560A47FABB6C7BC8551AF48E6A24D87B8CBDC2",
+  "size": 38188465,
   "notes": [
-    "Rilis Alpha Moon V2.13.2: status Algo Trading MT5 sekarang dibaca LIVE setiap snapshot/siklus (tidak lagi cache dari saat connect).",
-    "Perbaikan bug: sebelumnya bila Ctrl+E (Algo Trading) dinyalakan setelah aplikasi terbuka, aplikasi tetap membaca 'Algo OFF' sampai aplikasi ditutup & dibuka ulang atau Reconnect. Sekarang status berubah otomatis dalam beberapa detik tanpa restart; trading_allowed() juga memakai status live.",
-    "Banner ARMED dan log kini membedakan penyebab: (a) tombol Algo Trading Ctrl+E / izin Allow algorithmic trading belum aktif, atau (b) opsi 'Disable automated trading via the API' di Ctrl+O -> Expert Advisors masih tercentang.",
-    "Diagnostik terminal baru di Pengaturan -> MT5 & Watchlist: path terminal, build, data path, dan chip ALGO ON / ALGO OFF / API TRADING OFF; tooltip pill MT5 di header juga menampilkan path & build. Membantu memastikan aplikasi terhubung ke terminal MT5 yang sama dengan yang di-Ctrl+E (bukan instalasi/instance lain).",
-    "Termasuk seluruh isi v2.13.1 (fix toggle switch modul add-on Alpha Moon) dan v2.13.0 (rebrand Alpha Moon, 2 engine, 449 field / 22 grup)."
+    "Rilis Alpha Moon V2.16.10: rename nama tampilan 9 strategi Alpha Moon menjadi Monarch (NOV), Blitz (APE), Equinox (ZEN), Surge (PUL), Umbra (ECL), Gravity (ORB), Aura (HAL), Colossus (TIT), Meteor (COM); kode internal & config tetap kompatibel.",
+    "Rekap harian Telegram otomatis (default 23:59 WIB) + command /rekap: total PnL/winrate, breakdown RX-78 vs Alpha Moon per strategi, posisi & pending per engine, sinyal diabaikan/expired; dikirim ke channel + chat pribadi sesuai broadcast_both.",
+    "Share card PNG untuk Kurva Ekuitas dan Kalender P&L kembali tersedia: preview 1080x1080, Simpan sebagai..., simpan cepat, salin gambar, buka folder, dan bagikan ke WhatsApp/Telegram/X.",
+    "Visual BEFORE -> AFTER hasil sinyal RX-78 saat close/expired dengan chart TF yang sama; mode Dual (default) menjalankan Alpha Moon + RX-78 bersamaan; statistik, kalender, dan kurva ekuitas kini ikut menghitung trade Alpha Moon magic lama 33300-an.",
+    "Fix order pending Alpha Moon (expiration epoch int), ict.max_pending=10, default Dual, Telegram channel_id + broadcast_both, 9 modul ADV aktif di XAUUSDm; schema 453 field / 22 grup."
   ]
 }
