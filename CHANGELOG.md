@@ -1,5 +1,11 @@
 # Changelog ? Alpha Moon (RX-78 Alpha Trade)
 
+## Changelog V2.16.11 (Alpha Moon) ? 22 Des 2026
+
+- **Fix form Telegram ter-reset polling**: di halaman Pengaturan -> Telegram (khususnya PC baru yang config Telegram-nya masih kosong/OFF), polling snapshot tiap ~4 detik menimpa input **Bot token**, **Chat ID**, **Channel ID**, **Jam rekap**, dan switch **Aktifkan Telegram / Kirim juga ke chat pribadi / Rekap harian** dengan nilai server, sehingga switch kembali OFF dan inputan hilang sebelum disimpan. Sekarang form punya state dirty (`S.tgDirty`) yang melindungi input/switch selama belum disimpan (hint menampilkan "perubahan belum disimpan"); perubahan baru di-refresh setelah **Simpan Telegram** sukses.
+- **Tombol Simpan & Tes kirim**: tombol Simpan di-disable saat proses dan error simpan tidak menghapus input; tombol **Tes kirim** memakai token/chat/channel dari form yang belum disimpan (fallback ke config tersimpan).
+- **Verifikasi**: Playwright headless dengan mock bridge + polling simulasi; input & switch bertahan setelah polling, payload simpan benar, simpan gagal mempertahankan input; seluruh test Python lulus. Versi **2.16.11**.
+
 ## Changelog V2.16.10 (Alpha Moon) ? 22 Des 2026
 
 - **Rename nama tampilan 9 strategi Alpha Moon (tema Tactical)**: `NOV` Moon Nova -> **Monarch**, `APE` Moon Apex -> **Blitz**, `ZEN` Moon Zenith -> **Equinox**, `PUL` Moon Pulse -> **Surge**, `ECL` Moon Eclipse -> **Umbra**, `ORB` Moon Orbit -> **Gravity**, `HAL` Moon Halo -> **Aura**, `TIT` Moon Titan -> **Colossus**, `COM` Moon Comet -> **Meteor**. Kode internal, key config `moon_*`, dan magic tetap; nama lama MoonDog disimpan sebagai alias untuk klasifikasi riwayat trade lama.
