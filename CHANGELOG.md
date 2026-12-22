@@ -1,5 +1,11 @@
 # Changelog ? Alpha Moon (RX-78 Alpha Trade)
 
+## Changelog V2.16.13 (Alpha Moon) ? 22 Des 2026
+
+- **LIC timeframe range M30-H4**: `lic.timeframe` hanya **M30 / H1 / H4** (default **M30**); opsi M1/M5/M15 dihapus dari UI, validasi config, scanner, dan eksekusi. Config lama yang masih M1/M5/M15 otomatis dinormalisasi ke **M30** saat load/apply.
+- **Engine LIC**: `evaluate_lic` dan `execute_lic` fallback ke M30 untuk TF di luar M30/H1/H4; HTF bias & POI tetap H1 dan gerbang close H1 tetap berlaku. Trade lama tetap menampilkan TF aslinya dari komentar (M5/M15/M1).
+- **Test**: `test_lic.py` (69 pemeriksaan, fake engine di-set M30), `test_desktop.py`, `test_strategy.py`, `test_alpha_moon.py` lulus. Versi **2.16.13**.
+
 ## Changelog V2.16.12 (Alpha Moon) ? 22 Des 2026
 
 - **Notifikasi CLOSE Alpha Moon untuk TP/SL broker & close manual**: sebelumnya notif CLOSE hanya dikirim untuk close yang dipicu engine (MoonLock/guard/tutup Dashboard); posisi yang ditutup broker karena TP/SL atau ditutup manual dari terminal MT5 hanya hilang tanpa laporan. Sekarang engine melacak posisi Alpha Moon terbuka (persist di `alpha_moon_state.json`), mendeteksi posisi yang hilang, membaca history deals MT5 untuk menghitung **PnL realized** + harga exit + alasan (`TP`/`SL`/`STOPOUT`/`MANUAL`/`CLOSE`), lalu mengirim `ALPHA MOON CLOSE ? ENGINE: Alpha Moon ? STRATEGI: <kode> (<nama>)` berisi `PnL +x.xx USD | Hasil PROFIT/LOSS/IMPAS`.

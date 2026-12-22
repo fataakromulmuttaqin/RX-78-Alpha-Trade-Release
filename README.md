@@ -4,7 +4,7 @@
 
 [![Download](https://img.shields.io/badge/Download-RX78AlphaTrade.exe-2ea44f?logo=github)](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)
 
-**Versi 2.16.12** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
+**Versi 2.16.13** · **Free update** · Beli lisensi: **[WhatsApp +62 856-2712-193](https://wa.me/628562712193)**
 
 > Distribusi dalam bentuk **executable Windows**. Source code tidak disertakan.
 > Screenshot di bawah memakai **akun demo** dan data contoh, bukan akun pengguna.
@@ -22,7 +22,7 @@
 
 **Tidak perlu Python, pip, atau installer.** Cukup Windows 10/11 64-bit + MT5 + WebView2 (sudah bawaan Windows 10/11).
 
-**File:** `RX78AlphaTrade.exe` · **38,195,691 bytes** · **SHA-256** `B500F4FD9CEEDDD5D21FA892DFA08779A8BC3CE0D002DC3E9902CD57BD8A7014`
+**File:** `RX78AlphaTrade.exe` · **38,196,211 bytes** · **SHA-256** `0BFBF4447E6EB507F18609C07CA7832A6423EEC76682A4BF96EBB6EA3B047624`
 
 ## Tampilan
 
@@ -46,6 +46,10 @@
 - **Engine Alpha Moon**: 9 strategi Tactical (Monarch, Blitz, Equinox, Surge, Umbra, Gravity, Aura, Colossus, Meteor) dengan tabel empirical 2025, sticky reissue, level rearm, TTL + cut-off Jumat 18:00 UTC, MoonLock tuned per modul (ORB 0.50/50; HAL/TIT/COM 1.25/40; lain 1.00/50) atau legacy profile + Spike Shield, partial TP 35/50/65 pip, lot scaling, adaptive sizing, module overrides, liquidity pool, spread guard, weekend shield mode 0/1/2, jam trading, news NFP/CPI/FOMC + Forex Factory, normal daily loss limit, prop-firm guard, komentar detail, learning log CSV, dan persistensi state.
 - **STANDBY = analisa saja**: level/AI Alpha Moon tetap dievaluasi untuk tampilan tetapi order baru tidak dikirim; posisi berjalan tetap dikelola (MoonLock/partial TP/SL). Tombol **Entry Pause** ala panel EA tersedia di kartu Alpha Moon.
 - **UI Alpha Moon**: kartu status engine (AI, sizing, MoonLock, lab, guard, eksekusi), tabel 9 modul di Dashboard & halaman Scanner, kartu modul 9 toggle di Pengaturan Strategi, filter engine (Semua / Alpha Moon / RX-78), dan riwayat/statistik yang terpisah per engine aktif.
+
+### V2.16.13 - LIC Timeframe M30-H4
+
+- **Timeframe LIC dibatasi**: hanya **M30 / H1 / H4** (default **M30**); M1/M5/M15 dihapus dari opsi dan config lama otomatis bermigrasi ke M30. HTF bias/POI LIC tetap H1.
 
 ### V2.16.12 - Notifikasi CLOSE Alpha Moon (TP/SL Broker & Manual)
 
@@ -233,7 +237,7 @@ Di **Pengaturan → Lisensi & aplikasi → Update aplikasi**:
 
 ## Release & Changelog
 
-- Versi terbaru: **2.16.12**
+- Versi terbaru: **2.16.13**
 - Download EXE: **[GitHub Releases](https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/latest)**
 - Changelog lengkap: **[CHANGELOG.md](CHANGELOG.md)** atau halaman **Releases**.
 - Setiap rilis menyertakan `RX78AlphaTrade.exe` dan `version.json` sebagai asset release.
@@ -252,4 +256,4 @@ Di **Pengaturan → Lisensi & aplikasi → Update aplikasi**:
 
 ---
 
-**Alpha Moon V2.16.12** · Free update · WhatsApp **+62 856-2712-193**
+**Alpha Moon V2.16.13** · Free update · WhatsApp **+62 856-2712-193**
