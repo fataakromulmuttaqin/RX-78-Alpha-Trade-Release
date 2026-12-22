@@ -1,5 +1,11 @@
 # Changelog ? Alpha Moon (RX-78 Alpha Trade)
 
+## Changelog V2.16.12 (Alpha Moon) ? 22 Des 2026
+
+- **Notifikasi CLOSE Alpha Moon untuk TP/SL broker & close manual**: sebelumnya notif CLOSE hanya dikirim untuk close yang dipicu engine (MoonLock/guard/tutup Dashboard); posisi yang ditutup broker karena TP/SL atau ditutup manual dari terminal MT5 hanya hilang tanpa laporan. Sekarang engine melacak posisi Alpha Moon terbuka (persist di `alpha_moon_state.json`), mendeteksi posisi yang hilang, membaca history deals MT5 untuk menghitung **PnL realized** + harga exit + alasan (`TP`/`SL`/`STOPOUT`/`MANUAL`/`CLOSE`), lalu mengirim `ALPHA MOON CLOSE ? ENGINE: Alpha Moon ? STRATEGI: <kode> (<nama>)` berisi `PnL +x.xx USD | Hasil PROFIT/LOSS/IMPAS`.
+- **Close engine & partial**: `close_position_ea` (MoonLock/guard/Dashboard) memakai PnL realized + verdict; partial close menampilkan estimasi PnL. Retry 3 siklus bila deal belum tersedia, anti-duplikat, close >12 jam tidak dikirim ulang.
+- **Test**: `test_alpha_moon.py` + `test_close_notifications_for_tp_sl_and_engine_close` (SL broker, close engine MoonLock, close manual MT5, anti-duplikat) ? 26 test; seluruh test lain lulus. Versi **2.16.12**.
+
 ## Changelog V2.16.11 (Alpha Moon) ? 22 Des 2026
 
 - **Fix form Telegram ter-reset polling**: di halaman Pengaturan -> Telegram (khususnya PC baru yang config Telegram-nya masih kosong/OFF), polling snapshot tiap ~4 detik menimpa input **Bot token**, **Chat ID**, **Channel ID**, **Jam rekap**, dan switch **Aktifkan Telegram / Kirim juga ke chat pribadi / Rekap harian** dengan nilai server, sehingga switch kembali OFF dan inputan hilang sebelum disimpan. Sekarang form punya state dirty (`S.tgDirty`) yang melindungi input/switch selama belum disimpan (hint menampilkan "perubahan belum disimpan"); perubahan baru di-refresh setelah **Simpan Telegram** sukses.

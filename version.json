@@ -1,11 +1,12 @@
 {
-  "version": "2.16.11",
+  "version": "2.16.12",
   "released": "2026-12-22",
-  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.16.11/RX78AlphaTrade.exe",
-  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.16.11",
-  "sha256": "65109F635BDCA95315D820EAD916B3CFEDDE792491BF3C495F75447EFCF7FC12",
-  "size": 38189144,
+  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.16.12/RX78AlphaTrade.exe",
+  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.16.12",
+  "sha256": "B500F4FD9CEEDDD5D21FA892DFA08779A8BC3CE0D002DC3E9902CD57BD8A7014",
+  "size": 38195691,
   "notes": [
+    "Rilis Alpha Moon V2.16.12: notifikasi CLOSE Alpha Moon sekarang juga dikirim saat posisi ditutup broker karena TP/SL atau ditutup manual di MT5 (PnL realized + verdict PROFIT/LOSS/IMPAS + alasan TP/SL/STOPOUT/MANUAL).",
     "Rilis Alpha Moon V2.16.11: perbaikan form Telegram di Pengaturan (PC baru) ? input Bot Token/Chat ID/Channel ID/Jam rekap dan switch Telegram tidak lagi di-reset oleh polling saat sedang diisi; tombol Tes kirim kini memakai nilai form yang belum disimpan.",
     "Rilis Alpha Moon V2.16.10: rename nama tampilan 9 strategi Alpha Moon menjadi Monarch (NOV), Blitz (APE), Equinox (ZEN), Surge (PUL), Umbra (ECL), Gravity (ORB), Aura (HAL), Colossus (TIT), Meteor (COM); kode internal & config tetap kompatibel.",
     "Rekap harian Telegram otomatis (default 23:59 WIB) + command /rekap: total PnL/winrate, breakdown RX-78 vs Alpha Moon per strategi, posisi & pending per engine, sinyal diabaikan/expired; dikirim ke channel + chat pribadi sesuai broadcast_both.",
