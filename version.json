@@ -1,11 +1,12 @@
 {
-  "version": "2.16.13",
+  "version": "2.16.14",
   "released": "2026-12-22",
-  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.16.13/RX78AlphaTrade.exe",
-  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.16.13",
-  "sha256": "0BFBF4447E6EB507F18609C07CA7832A6423EEC76682A4BF96EBB6EA3B047624",
-  "size": 38196211,
+  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.16.14/RX78AlphaTrade.exe",
+  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.16.14",
+  "sha256": "45124656359C4A340DA57E5C874035F274888C84727AC405BC602FF9E71BF0C3",
+  "size": 38195321,
   "notes": [
+    "Rilis Alpha Moon V2.16.14: tune MoonLock Gravity (ORB) ke 1.25/40 - lock baru aktif setelah profit >= $1.25 per 0.01 lot dan kunci 40% peak; max pending Gravity tetap 3.",
     "Rilis Alpha Moon V2.16.13: timeframe LIC sekarang dibatasi M30/H1/H4 (default M30); M1/M5/M15 dihapus dan config lama otomatis dinormalisasi ke M30.",
     "Rilis Alpha Moon V2.16.12: notifikasi CLOSE Alpha Moon sekarang juga dikirim saat posisi ditutup broker karena TP/SL atau ditutup manual di MT5 (PnL realized + verdict PROFIT/LOSS/IMPAS + alasan TP/SL/STOPOUT/MANUAL).",
     "Rilis Alpha Moon V2.16.11: perbaikan form Telegram di Pengaturan (PC baru) ? input Bot Token/Chat ID/Channel ID/Jam rekap dan switch Telegram tidak lagi di-reset oleh polling saat sedang diisi; tombol Tes kirim kini memakai nilai form yang belum disimpan.",

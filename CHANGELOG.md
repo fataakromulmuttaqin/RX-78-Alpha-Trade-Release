@@ -1,5 +1,11 @@
 # Changelog ? Alpha Moon (RX-78 Alpha Trade)
 
+## Changelog V2.16.14 (Alpha Moon) ? 22 Des 2026
+
+- **Tune MoonLock Gravity (ORB)**: `lock_start` 0.50 -> **1.25**, `lock_pct` 50 -> **40** untuk modul Gravity (magic 53305). Setting lain tidak berubah: `max_pend_side=3` tetap, evaluasi M30, window 36 bar, TTL 30 jam, AI filter Orbit tetap OFF.
+- **Efek**: MoonLock baru mulai mengunci profit setelah >= $1.25 per 0.01 lot (~0.625R dari SL $2) dan mengunci 40% peak; winner tidak cepat dipotong di $0.04-$0.16. Hanya berlaku untuk trade baru.
+- **Test**: `test_alpha_moon.py` (26 test) lulus verifikasi threshold baru + max pending 3; seluruh test lain lulus. Versi **2.16.14**.
+
 ## Changelog V2.16.13 (Alpha Moon) ? 22 Des 2026
 
 - **LIC timeframe range M30-H4**: `lic.timeframe` hanya **M30 / H1 / H4** (default **M30**); opsi M1/M5/M15 dihapus dari UI, validasi config, scanner, dan eksekusi. Config lama yang masih M1/M5/M15 otomatis dinormalisasi ke **M30** saat load/apply.
