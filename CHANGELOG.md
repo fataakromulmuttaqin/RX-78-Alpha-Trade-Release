@@ -1,5 +1,11 @@
 # Changelog ? Alpha Moon (RX-78 Alpha Trade)
 
+## Changelog V2.16.15 (Alpha Moon) ? 22 Des 2026
+
+- **Fix LIC setelah batas TF M30-H4**: gerbang menit-close H1 legacy (`h1_window_minutes=15`) sebelumnya selalu menolak bar M30/H1/H4 (dibuka menit 0/30, sisa 30-60 menit ke close H1) sehingga LIC selalu `WAIT`. Sekarang gerbang H1 hanya untuk TF kecil legacy dan LIC kembali mengevaluasi checklist 8 syarat di M30/H1/H4.
+- **Backtest Garda Strategy Lab**: 14 script Pine v5 di `backtest/garda/` (5 RX-78 + 9 Alpha Moon Tactical), termasuk README cara pakai & batasan; terverifikasi kompilasi + eksekusi di Garda.
+- Versi **2.16.15**.
+
 ## Changelog V2.16.14 (Alpha Moon) ? 22 Des 2026
 
 - **Tune MoonLock Gravity (ORB)**: `lock_start` 0.50 -> **1.25**, `lock_pct` 50 -> **40** untuk modul Gravity (magic 53305). Setting lain tidak berubah: `max_pend_side=3` tetap, evaluasi M30, window 36 bar, TTL 30 jam, AI filter Orbit tetap OFF.

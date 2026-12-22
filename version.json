@@ -1,11 +1,12 @@
 {
-  "version": "2.16.14",
+  "version": "2.16.15",
   "released": "2026-12-22",
-  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.16.14/RX78AlphaTrade.exe",
-  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.16.14",
-  "sha256": "45124656359C4A340DA57E5C874035F274888C84727AC405BC602FF9E71BF0C3",
-  "size": 38195321,
+  "exe": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/download/v2.16.15/RX78AlphaTrade.exe",
+  "release": "https://github.com/fataakromulmuttaqin/RX-78-Alpha-Trade-Release/releases/tag/v2.16.15",
+  "sha256": "061F3AD95F80625018D405E4DA8AB70288C6D771ED77A70C1C0AA9C31AA3AB22",
+  "size": 38196953,
   "notes": [
+    "Rilis Alpha Moon V2.16.15: fix LIC kembali memindai setup di TF M30/H1/H4 (gerbang close H1 legacy tidak lagi memblokir) + 14 script Pine backtest Garda Strategy Lab tersedia di folder backtest/garda repo sumber.",
     "Rilis Alpha Moon V2.16.14: tune MoonLock Gravity (ORB) ke 1.25/40 - lock baru aktif setelah profit >= $1.25 per 0.01 lot dan kunci 40% peak; max pending Gravity tetap 3.",
     "Rilis Alpha Moon V2.16.13: timeframe LIC sekarang dibatasi M30/H1/H4 (default M30); M1/M5/M15 dihapus dan config lama otomatis dinormalisasi ke M30.",
     "Rilis Alpha Moon V2.16.12: notifikasi CLOSE Alpha Moon sekarang juga dikirim saat posisi ditutup broker karena TP/SL atau ditutup manual di MT5 (PnL realized + verdict PROFIT/LOSS/IMPAS + alasan TP/SL/STOPOUT/MANUAL).",
